@@ -1,0 +1,9 @@
+# Tolls, fuel costs and pricing in New York City's ride-hail market
+
+New York City's Uber and Lyft trips face two cost shocks that reach them through different channels: a $1.50 per-trip congestion fee paid by riders from January 2025, and fuel costs paid by drivers, whose minimum pay is set by the city. This project measures who bears each cost and whether they change how well drivers and riders are matched across the city, using an optimal transport model of the matching problem on the city's public trip records.
+
+> **Status:** research design in draft ([`docs/research_design.md`](docs/research_design.md)), not frozen. No trip outcome data examined.
+
+## Author and license
+
+Arian Nasrollahi Shiraz. Code is released under the [MIT License](LICENSE). Downloaded data are not committed.

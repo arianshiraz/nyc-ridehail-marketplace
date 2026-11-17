@@ -1,0 +1,78 @@
+# Tolls, fuel costs and pricing in New York City's ride-hail market
+
+Research design
+
+**Status:** draft of 17 November 2026, not frozen. No trip outcome data have been downloaded or examined. The design and the exposure measures are frozen, with a dated commit, before any outcome is analysed. Later changes are logged as dated amendments.
+
+## 1. Questions
+
+Two cost shocks reach New York City's app-based rides through different channels.
+
+- **The congestion fee.** From 5 January 2025, every high-volume for-hire trip (Uber and Lyft) that enters, starts or ends in Manhattan's Congestion Relief Zone (south of and including 60th Street) carries a $1.50 per-trip charge paid by the passenger. Taxis pay $0.75. Private cars pay a daily toll, which also changes traffic speeds in the zone.
+- **Fuel costs.** Drivers pay for fuel. In New York City the platforms do not set driver pay freely: the Taxi and Limousine Commission (TLC) sets a minimum pay per mile and per minute, adjusted each year for inflation. When fuel prices rose in March 2022, Uber and Lyft added fuel surcharges across the United States but not in New York City, citing the city's minimum pay rule. The TLC then raised the per-mile rate by 23.9% from 19 December 2022, citing drivers' operating costs.
+
+The project asks:
+
+1. **Incidence.** Who bears each cost: riders (the total paid), drivers (driver pay) or the platforms (the difference between the two)? How fast does each adjust?
+2. **Market efficiency.** Did the fee and changes in fuel costs change how well drivers and riders line up across the city: waiting times, trips served, and the balance between supply and demand measured with an optimal transport model of the matching problem?
+3. **Prices and the value of supply.** The optimal transport model gives the marginal value of an extra driver in each zone and time. Do the platforms' price differences across zones and hours follow these values?
+
+## 2. Institutional facts and their sources
+
+Each item is to be read in the primary source before it is cited in a paper.
+
+| Fact | Source |
+|---|---|
+| $1.50 per-trip charge for high-volume for-hire trips, $0.75 for taxis and other for-hire vehicles, from 5 January 2025 | TLC Industry Notice 24-10; MTA, "Taxis and For-Hire Vehicles" (https://new.mta.info/tolls/congestion-relief-zone/taxi-fhv-tolls) |
+| The trip records carry the charge in a `cbd_congestion_fee` field from January 2025 | TLC data dictionary, High Volume FHV trip records, 18 March 2025 |
+| Minimum driver pay raised 5.3% in March 2022 (inflation formula); per-mile rate +23.93% and per-minute rate +7.42% from 19 December 2022 | TLC Industry Notice 22-03; TLC adopted rule on driver pay, 15 November 2022 |
+| Uber's and Lyft's 2022 fuel surcharges excluded New York City | Uber newsroom, "New fuel surcharge"; NPR, 14 March 2022 |
+| About 12% of licensed for-hire vehicles electric by 31 January 2025; about 20% of high-volume trips dispatched to them | TLC "Electrification in Motion" report (2024); New York City Council hearing, 19 March 2025 (secondary) |
+
+## 3. Data
+
+- **Trips:** TLC High Volume FHV trip records, February 2019 to the latest month, one row per completed trip: company, request, pickup and drop-off times, pickup and drop-off taxi zone (263 zones), miles and time, base fare, tolls, taxes and fees (including the congestion fee from 2025), tips and driver pay.
+- **Limits of the trip data:** the time the driver arrived is recorded only for wheelchair-accessible trips, so the wait is measured from request to pickup. There is no driver identifier, so drivers' empty miles between trips cannot be followed and supply has to be modelled. Requests that were never completed do not appear.
+- **Fuel prices:** weekly retail price of regular gasoline for New York City from the US Energy Information Administration (metropolitan-area definition) and from NYSERDA (city survey based on AAA prices). Only time-series variation is available, because there are no public station-level prices.
+- **Travel times:** zone-to-zone median travel time from the trip records in a pre-period.
+- **Electric vehicles:** aggregate shares from TLC reports. The trip records do not identify the vehicle.
+- **Possible comparison city:** Chicago publishes ride-hail trip records with fares and tips, but with times rounded to 15 minutes and fares to $2.50.
+
+## 4. Market model
+
+The city is divided into cells (taxi zone by time bin). In each cell, demand is the number of requests and supply is the number of vehicles freed by drop-offs in the previous bin. For each bin, a linear programme moves supply to demand at minimum cost while penalising unmatched demand, following the graph-based equilibrium metric of Zhou et al. (2021) as described by Lyft's marketplace team:
+
+minimise over γ ≥ 0: Σ_j | d_j − Σ_i γ_ij | + λ Σ_ij c_ij γ_ij, subject to Σ_j γ_ij ≤ s_i,
+
+where d_j is demand in zone j, s_i supply in zone i, c_ij the travel time from i to j and λ the weight on travel cost. The solution gives, for each zone and bin, the local supply-demand gap, the expected empty travel per matched trip, and the dual values: the marginal value of one more vehicle or one more request in that zone. Aggregating the gaps gives demand-side and supply-side balance indices for the city or for groups of zones. The problem is convex. Restricting moves to zones within a travel-time limit keeps it sparse enough to solve for every bin.
+
+## 5. Tests (draft)
+
+1. **Incidence of the congestion fee.** Compare trips liable for the fee with other trips, before and after 5 January 2025, for the rider's total, the base fare, driver pay and the platform's margin, per trip and per mile, with fixed effects for zone pairs and weeks. Full pass-through to riders means the fee appears in the rider's total with no offsetting change in the base fare.
+2. **The fee and market efficiency.** For zones inside and near the congestion zone against the rest of the city, an event study around January 2025 of requests, waits, travel speed, the balance indices and the dual values. Travel speed is reported separately because the car toll can shorten trips and waits on its own.
+3. **Fuel costs and market efficiency.** Zones differ in how much empty travel their supply needs, measured in a pre-period by the expected empty travel per matched trip from the model. Regress weekly zone outcomes on the fuel price interacted with this exposure, with zone and week fixed effects, so that citywide shocks such as general inflation drop out. The two pay-rule changes of 2022 give dated breaks: if the December 2022 increase compensated drivers for fuel, the effect of fuel should shrink after it.
+4. **Pass-through of fuel costs.** Driver pay per mile and base fare per mile against the fuel price, month by month, with breaks at the pay-rule changes. With one city and one fuel price series this test is descriptive.
+
+Standard errors are clustered by zone and by week, with wild cluster bootstrap p-values. Placebo dates test each event study.
+
+## 6. Threats
+
+- The congestion fee was announced for June 2024, paused, and reinstated with a lower toll from January 2025, so riders and drivers may have adjusted in advance.
+- Driver pay rules and fuel prices moved together in 2022, so the dated breaks in test 3 rely on the exact rule dates.
+- Electric vehicles reduce the fuel exposure of part of the fleet over time, and the trip records cannot separate them.
+- Supply is inferred from drop-offs. Drivers who log on, log off or wait without a trip are not observed.
+- Recovery from COVID-19 dominates 2020 and 2021, which argues for starting the fuel analysis in 2021 or later.
+
+## 7. Open design choices (to settle before freezing)
+
+1. **Spatial unit and time bin:** taxi zones (only option in the data) with 5, 15 or 60-minute bins.
+2. **Supply measure:** drop-offs in the previous bin only, or a stock that carries unmatched vehicles forward.
+3. **Cost and weight:** travel time from pre-period medians, the value of λ and the travel-time limit.
+4. **Samples and windows:** fee analysis from October 2024 to April 2025, or the whole of 2024 and 2025; fuel analysis from 2021 or 2022 to 2024.
+5. **Fuel price series:** EIA or NYSERDA as the main series.
+6. **Main versus secondary questions:** which of the three questions carries the pre-specified main test.
+7. **Comparison city:** whether to add Chicago for the fuel pass-through question.
+
+## 8. Literature
+
+To be searched and verified before anything is cited: the graph-based equilibrium metric (Zhou et al. 2021) and work on optimal transport in ride-hail matching, the analysis behind New York City's minimum pay rule, studies of congestion charges on ride-hail trips and early evaluations of the 2025 congestion fee, pass-through of fees and taxes on platforms, and fuel costs and gig-economy driver supply. No reference in this section has been verified yet.

@@ -1,0 +1,30 @@
+# Downloaded data are not redistributed
+data/raw/*
+!data/raw/README.md
+data/derived/*
+!data/derived/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Assistant and personal notes stay local (never commit conversation or application material)
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+notes/
+*.private.md
+
+# Word version of the paper stays local; the PDF is committed
+paper/*.docx
+
+# Trip-level parquet files are large
+*.parquet
+
