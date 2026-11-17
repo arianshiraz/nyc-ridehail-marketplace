@@ -73,6 +73,19 @@ Standard errors are clustered by zone and by week, with wild cluster bootstrap p
 6. **Main versus secondary questions:** which of the three questions carries the pre-specified main test.
 7. **Comparison city:** whether to add Chicago for the fuel pass-through question.
 
-## 8. Literature
+## 8. Literature (checked 17 November 2026)
 
-To be searched and verified before anything is cited: the graph-based equilibrium metric (Zhou et al. 2021) and work on optimal transport in ride-hail matching, the analysis behind New York City's minimum pay rule, studies of congestion charges on ride-hail trips and early evaluations of the 2025 congestion fee, pass-through of fees and taxes on platforms, and fuel costs and gig-economy driver supply. No reference in this section has been verified yet.
+Verified against the paper or its official abstract page:
+
+- Zhou, F., S. Luo, X. Qie, J. Ye and H. Zhu (2021), "Graph-Based Equilibrium Metrics for Dynamic Supply-Demand Systems With Applications to Ride-sourcing Platforms", *Journal of the American Statistical Association* 116(536), 1688-1699 (arXiv:2102.05805). Defines the metric as the optimal value of an unbalanced transport problem solved as a linear programme.
+- Chin, A. and Z. Qin (2023), "A Unified Representation Framework for Rideshare Marketplace Equilibrium and Efficiency", arXiv:2302.14358. The supply-side and demand-side version (SD-GEM) described in Lyft's engineering post, with tests for efficiency gains.
+
+Found but read only through search summaries (to read in full before citing):
+
+- Zhang, Sang and Wu, "Congestion Pricing in New York City: Effects on Ride-Hailing, Transit, and Welfare" (SSRN 5549128; a journal version appears in *Transportation Research Part A*, 2026). Uses TLC trip records and Lyft's temporary $1.50 rider credit in January 2025: Uber trips fell up to about 6%, Lyft trips rose during the credit, base fares and platform revenue per trip rose while driver pay gained little.
+- Pandey, Guler and Gayah (2026), *Findings*: Uber and Lyft trips fell about 6% in the first 14 weeks (as cited by a public code repository; not yet located).
+- A study in *Transportation Research Part A* (2024) of the 2019 ride-hail surcharge below 96th Street: trips fell, traffic speeds barely changed.
+- Koustas, Parrott and Reich (2020), "New York City's Gig Driver Pay Standard: Effects on Drivers, Passengers, and the Companies", and Parrott and Reich (2018), the analysis behind the minimum pay rule.
+- Weinandy and Ryan (2021), *Journal of Industry, Competition and Trade*: fuel prices reduce ride-hail trips more than taxi trips because ride-hail drivers can cut supply.
+
+Implication for the design: the volume and fare effects of the congestion fee, including who bears it, are already studied with the same trip records. What the found literature does not do is measure the fee's or fuel costs' effect on how well supply and demand line up (the optimal transport measures and their dual values), or how fuel costs pass through under a regulated minimum pay rule. Question 1 for the congestion fee becomes a replication and a check; the contribution lies in question 2, in fuel-cost incidence under the pay rule, and in question 3.
