@@ -97,7 +97,7 @@ where After(w) = 1 from the week starting 19 December 2022, when the per-mile mi
 - The congestion fee was announced for June 2024, paused, and reinstated with a lower toll from January 2025, so riders and drivers may have adjusted in advance.
 - Driver pay rules and fuel prices moved together in 2022, so the dated breaks in test 3 rely on the exact rule dates.
 - Electric vehicles reduce the fuel exposure of part of the fleet over time, and the trip records cannot separate them.
-- Lyft is reported to have credited riders the $1.50 fee for a period in January 2025 (Zhang, Sang and Wu, section 8; dates to be confirmed from a primary source before the freeze), so test 1 reports Lyft with and without those weeks.
+- Lyft is reported to have credited riders the $1.50 fee for a period in January 2025 (Zhang, Sang and Wu 2025, abstract; the exact dates are to be taken from the paper or Lyft before the freeze), so test 1 reports Lyft with and without those weeks.
 - Supply is inferred from drop-offs. Drivers who log on, log off or wait without a trip are not observed.
 - Recovery from COVID-19 dominates 2020 and 2021, which argues for starting the fuel analysis in 2021 or later.
 
@@ -117,10 +117,10 @@ Verified against the paper or its official abstract page:
 
 - Zhou, F., S. Luo, X. Qie, J. Ye and H. Zhu (2021), "Graph-Based Equilibrium Metrics for Dynamic Supply-Demand Systems With Applications to Ride-sourcing Platforms", *Journal of the American Statistical Association* 116(536), 1688-1699 (arXiv:2102.05805). Defines the metric as the optimal value of an unbalanced transport problem solved as a linear programme.
 - Chin, A. and Z. Qin (2023), "A Unified Representation Framework for Rideshare Marketplace Equilibrium and Efficiency", arXiv:2302.14358. The supply-side and demand-side version (SD-GEM) described in Lyft's engineering post, with tests for efficiency gains.
+- Zhang, Y., Y. Sang and M. Wu (2025), "Congestion Pricing in New York City: Effects on Ride-Hailing, Transit, and Welfare", SSRN working paper 5549128 (posted 30 September 2025; abstract page read 17 November 2026, full text not yet read). Two-way fixed effects on TLC trip records, using Lyft's temporary $1.50 rider credit in January 2025 to separate Uber and Lyft: Uber trips fell by up to 6%, Lyft trips rose 2 to 5% during the credit, and base fares and platform revenue per trip rose, especially for Uber, while driver pay gained little. A journal version in *Transportation Research Part A* is reported but not yet checked.
 
 Found but read only through search summaries (to read in full before citing):
 
-- Zhang, Sang and Wu, "Congestion Pricing in New York City: Effects on Ride-Hailing, Transit, and Welfare" (SSRN 5549128; a journal version appears in *Transportation Research Part A*, 2026). Uses TLC trip records and Lyft's temporary $1.50 rider credit in January 2025: Uber trips fell up to about 6%, Lyft trips rose during the credit, base fares and platform revenue per trip rose while driver pay gained little.
 - Pandey, Guler and Gayah (2026), *Findings*: Uber and Lyft trips fell about 6% in the first 14 weeks (as cited by a public code repository; not yet located).
 - A study in *Transportation Research Part A* (2024) of the 2019 ride-hail surcharge below 96th Street: trips fell, traffic speeds barely changed.
 - Koustas, Parrott and Reich (2020), "New York City's Gig Driver Pay Standard: Effects on Drivers, Passengers, and the Companies", and Parrott and Reich (2018), the analysis behind the minimum pay rule.
