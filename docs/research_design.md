@@ -11,7 +11,7 @@ Two cost shocks reach New York City's app-based rides through different channels
 - **The congestion fee.** From 5 January 2025, every high-volume for-hire trip (Uber and Lyft) that enters, starts or ends in Manhattan's Congestion Relief Zone (south of and including 60th Street) carries a $1.50 per-trip charge paid by the passenger. Taxis pay $0.75. Private cars pay a daily toll, which also changes traffic speeds in the zone.
 - **Fuel costs.** Drivers pay for fuel. In New York City the platforms do not set driver pay freely: the Taxi and Limousine Commission (TLC) sets a minimum pay per mile and per minute, adjusted each year for inflation. When fuel prices rose in March 2022, Uber and Lyft added fuel surcharges across the United States but not in New York City, citing the city's minimum pay rule. The TLC then raised the per-mile rate by 23.9% from 19 December 2022, citing drivers' operating costs.
 
-The project asks:
+The project asks three questions. Question 2 carries the main pre-specified tests (section 7).
 
 1. **Incidence.** Who bears each cost: riders (the total paid), drivers (driver pay) or the platforms (the difference between the two)? How fast does each adjust?
 2. **Market efficiency.** Did the fee and changes in fuel costs change how well drivers and riders line up across the city: waiting times, trips served, and the balance between supply and demand measured with an optimal transport model of the matching problem?
@@ -46,12 +46,12 @@ minimise over γ ≥ 0: Σ_j | d_j − Σ_i γ_ij | + λ Σ_ij c_ij γ_ij, subje
 
 where d_j is demand in zone j, s_i supply in zone i, c_ij the travel time from i to j and λ the weight on travel cost. The solution gives, for each zone and bin, the local supply-demand gap, the expected empty travel per matched trip, and the dual values: the marginal value of one more vehicle or one more request in that zone. Aggregating the gaps gives demand-side and supply-side balance indices for the city or for groups of zones. The problem is convex. Restricting moves to zones within a travel-time limit keeps it sparse enough to solve for every bin.
 
-## 5. Tests (draft)
+## 5. Tests (draft; tests 2 and 3 are the main tests)
 
-1. **Incidence of the congestion fee.** Compare trips liable for the fee with other trips, before and after 5 January 2025, for the rider's total, the base fare, driver pay and the platform's margin, per trip and per mile, with fixed effects for zone pairs and weeks. Full pass-through to riders means the fee appears in the rider's total with no offsetting change in the base fare.
+1. **Incidence of the congestion fee (replication).** Compare trips liable for the fee with other trips, before and after 5 January 2025, for the rider's total, the base fare, driver pay and the platform's margin, per trip and per mile, with fixed effects for zone pairs and weeks. Full pass-through to riders means the fee appears in the rider's total with no offsetting change in the base fare.
 2. **The fee and market efficiency.** For zones inside and near the congestion zone against the rest of the city, an event study around January 2025 of requests, waits, travel speed, the balance indices and the dual values. Travel speed is reported separately because the car toll can shorten trips and waits on its own.
 3. **Fuel costs and market efficiency.** Zones differ in how much empty travel their supply needs, measured in a pre-period by the expected empty travel per matched trip from the model. Regress weekly zone outcomes on the fuel price interacted with this exposure, with zone and week fixed effects, so that citywide shocks such as general inflation drop out. The two pay-rule changes of 2022 give dated breaks: if the December 2022 increase compensated drivers for fuel, the effect of fuel should shrink after it.
-4. **Pass-through of fuel costs.** Driver pay per mile and base fare per mile against the fuel price, month by month, with breaks at the pay-rule changes. With one city and one fuel price series this test is descriptive.
+4. **Pass-through of fuel costs (secondary).** Driver pay per mile and base fare per mile against the fuel price, month by month, with breaks at the pay-rule changes. With one city and one fuel price series this test is descriptive.
 
 Standard errors are clustered by zone and by week, with wild cluster bootstrap p-values. Placebo dates test each event study.
 
@@ -63,15 +63,17 @@ Standard errors are clustered by zone and by week, with wild cluster bootstrap p
 - Supply is inferred from drop-offs. Drivers who log on, log off or wait without a trip are not observed.
 - Recovery from COVID-19 dominates 2020 and 2021, which argues for starting the fuel analysis in 2021 or later.
 
-## 7. Open design choices (to settle before freezing)
+## 7. Design choices (decided 17 November 2026)
 
-1. **Spatial unit and time bin:** taxi zones (only option in the data) with 5, 15 or 60-minute bins.
-2. **Supply measure:** drop-offs in the previous bin only, or a stock that carries unmatched vehicles forward.
-3. **Cost and weight:** travel time from pre-period medians, the value of λ and the travel-time limit.
-4. **Samples and windows:** fee analysis from October 2024 to April 2025, or the whole of 2024 and 2025; fuel analysis from 2021 or 2022 to 2024.
-5. **Fuel price series:** EIA or NYSERDA as the main series.
-6. **Main versus secondary questions:** which of the three questions carries the pre-specified main test.
-7. **Comparison city:** whether to add Chicago for the fuel pass-through question.
+1. **Main question:** market efficiency (question 2). Its pre-specified main tests are tests 2 and 3 below. Question 1 for the congestion fee becomes a replication of published work (section 8); fuel-cost incidence (test 4) and question 3 are secondary.
+2. **Cells:** taxi zones by 15-minute bins.
+3. **Supply:** vehicles freed by drop-offs in the previous 15-minute bin.
+4. **Model limits:** a freed vehicle can serve requests up to 15 minutes of travel away. The weight on travel is set so that one unmatched request counts the same as 10 minutes of empty travel; 5 and 20 minutes are robustness checks.
+5. **Windows:** congestion fee, January 2024 to December 2025 (a full year either side of 5 January 2025, so seasons can be compared); fuel, January 2022 to December 2024 (after the recovery from COVID-19, covering the 2022 price spike and both pay-rule changes).
+6. **Fuel price series:** the US Energy Information Administration's weekly New York City retail price of regular gasoline is the main series; NYSERDA's weekly series is a robustness check.
+7. **Comparison city:** Chicago is used only for one descriptive comparison of fuel-cost pass-through, where the platforms added a fuel surcharge in 2022, not for the main tests.
+
+Still to write before freezing: the exact outcome definitions, the pre-periods for travel times and exposure, the predicted signs, and the inference for each test.
 
 ## 8. Literature (checked 17 November 2026)
 
