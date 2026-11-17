@@ -80,7 +80,7 @@ where Post(w) = 1 from the week starting 6 January 2025, estimated separately fo
 
 Y(z,w) = α(z) + δ(w) + β · CRZ(z) · Post(w) + ε.
 
-Prediction: β < 0 for the unmatched share. The fee lowers ride-hail requests in the zone and the car toll raises traffic speeds, so a larger share of requests can be met by nearby freed vehicles. An event study by month (December 2024 as reference) checks for movement before the fee. Placebo: the same regression with a false start on 1 July 2024, using 2024 data only.
+Prediction: β < 0 for the unmatched share. The fee lowers ride-hail requests in the zone, mostly short and low-fare trips (Zhang, Sang and Wu 2025, pp. 18-19), while longer trips, which bring vehicles into the zone from elsewhere, are largely unaffected. Requests in the zone then fall more than the vehicles freed there, so each request has more freed vehicles nearby. With travel times held fixed, this prediction excludes any gain from faster traffic. An event study by month (December 2024 as reference) checks for movement before the fee. Placebo: the same regression with a false start on 1 July 2024, using 2024 data only.
 
 **Test 3 (main): fuel costs and market efficiency.** Zone-week panel, January 2022 to December 2024. Exposure X(z) is the empty travel per matched request in zone z in September to November 2021, standardised across zones. Fuel f(w) is 100 times the log of the EIA weekly New York City price of regular gasoline in week w.
 
@@ -97,7 +97,8 @@ where After(w) = 1 from the week starting 19 December 2022, when the per-mile mi
 - The congestion fee was announced for June 2024, paused, and reinstated with a lower toll from January 2025, so riders and drivers may have adjusted in advance.
 - Driver pay rules and fuel prices moved together in 2022, so the dated breaks in test 3 rely on the exact rule dates.
 - Electric vehicles reduce the fuel exposure of part of the fleet over time, and the trip records cannot separate them.
-- Lyft is reported to have credited riders the $1.50 fee for a period in January 2025 (Zhang, Sang and Wu 2025, abstract; the exact dates are to be taken from the paper or Lyft before the freeze), so test 1 reports Lyft with and without those weeks.
+- Lyft credited riders $1.50, offsetting the fee, during January 2025, with each credit redeemable within one week; Uber gave no credit (Zhang, Sang and Wu 2025, p. 2). The paper gives no exact start and end dates, so test 1 reports Lyft with and without the weeks of 6 January to 2 February 2025.
+- The toll raised traffic speeds in the zone: average speeds rose about 15% and travel times on trips to or within the zone fell about 8% (Cook et al. 2025, as summarised in Zhang, Sang and Wu 2025). Travel times in the matching model are fixed at the pre-period, so test 2 measures the change in where requests and freed vehicles are, not the effect of faster travel. Whether to add a version with post-fee travel times is an open choice (section 7).
 - Supply is inferred from drop-offs. Drivers who log on, log off or wait without a trip are not observed.
 - Recovery from COVID-19 dominates 2020 and 2021, which argues for starting the fuel analysis in 2021 or later.
 
@@ -110,6 +111,7 @@ where After(w) = 1 from the week starting 19 December 2022, when the per-mile mi
 5. **Windows:** congestion fee, January 2024 to December 2025 (a full year either side of 5 January 2025, so seasons can be compared); fuel, January 2022 to December 2024 (after the recovery from COVID-19, covering the 2022 price spike and both pay-rule changes).
 6. **Fuel price series:** the US Energy Information Administration's weekly New York City retail price of regular gasoline is the main series; NYSERDA's weekly series is a robustness check.
 7. **Comparison city:** Chicago is used only for one descriptive comparison of fuel-cost pass-through, where the platforms added a fuel surcharge in 2022, not for the main tests.
+8. **Open: travel times after the fee.** Test 2 holds travel times at their 2023 values. A second version with travel times measured after the fee would add the effect of faster traffic; to decide before the freeze.
 
 ## 8. Literature (checked 17 November 2026)
 
@@ -117,12 +119,13 @@ Verified against the paper or its official abstract page:
 
 - Zhou, F., S. Luo, X. Qie, J. Ye and H. Zhu (2021), "Graph-Based Equilibrium Metrics for Dynamic Supply-Demand Systems With Applications to Ride-sourcing Platforms", *Journal of the American Statistical Association* 116(536), 1688-1699 (arXiv:2102.05805). Defines the metric as the optimal value of an unbalanced transport problem solved as a linear programme.
 - Chin, A. and Z. Qin (2023), "A Unified Representation Framework for Rideshare Marketplace Equilibrium and Efficiency", arXiv:2302.14358. The supply-side and demand-side version (SD-GEM) described in Lyft's engineering post, with tests for efficiency gains.
-- Zhang, Y., Y. Sang and M. Wu (2025), "Congestion Pricing in New York City: Effects on Ride-Hailing, Transit, and Welfare", SSRN working paper 5549128 (posted 30 September 2025; abstract page read 17 November 2026, full text not yet read). Two-way fixed effects on TLC trip records, using Lyft's temporary $1.50 rider credit in January 2025 to separate Uber and Lyft: Uber trips fell by up to 6%, Lyft trips rose 2 to 5% during the credit, and base fares and platform revenue per trip rose, especially for Uber, while driver pay gained little. A journal version in *Transportation Research Part A* is reported but not yet checked.
+- Zhang, Y., Y. Sang and M. Wu (2025), "Congestion Pricing in New York City: Effects on Ride-Hailing, Transit, and Welfare", SSRN working paper 5549128, posted 30 September 2025 (full text read 17 November 2026; the SSRN version is marked as a preprint not peer reviewed, and no journal version was found). TLC trip records for January to May of 2024 and 2025, aggregated to origin-destination pair by hour; a trip is treated if its pickup or drop-off zone is in the zone, from 5 January 2025 (pp. 6-7). Uber trips fell by up to 6% and Lyft trips rose 2 to 5% during Lyft's January credit. Trips with base fares under $10 fell about 36% (p. 22). For Uber, base fare per trip rose by up to 13 to 14%, driver pay by 2 to 8% and platform revenue by 8 to 19%, partly because short trips dropped out (pp. 20-22). Test 1 replicates the per-trip outcomes over a longer window.
 
 Found but read only through search summaries (to read in full before citing):
 
 - Pandey, Guler and Gayah (2026), *Findings*: Uber and Lyft trips fell about 6% in the first 14 weeks (as cited by a public code repository; not yet located).
-- A study in *Transportation Research Part A* (2024) of the 2019 ride-hail surcharge below 96th Street: trips fell, traffic speeds barely changed.
+- Li, Y. and D. Vignon (2024), "Do Ride-Hailing Congestion Fees in NYC Work? Evidence from the 2019 Surcharge", *Transportation Research Part A* 190, 104274 (reference as listed in Zhang, Sang and Wu 2025): trips fell, traffic speeds barely changed.
+- Cook, C., A. Kreidieh, S. Vasserman, H. Allcott, N. Arora, F. van Sambeek, A. Tomkins and E. Turkel (2025), "The Short-Run Effects of Congestion Pricing in New York City", NBER Working Paper 33584 (reference and summary as listed in Zhang, Sang and Wu 2025): speeds in the zone rose about 15%.
 - Koustas, Parrott and Reich (2020), "New York City's Gig Driver Pay Standard: Effects on Drivers, Passengers, and the Companies", and Parrott and Reich (2018), the analysis behind the minimum pay rule.
 - Weinandy and Ryan (2021), *Journal of Industry, Competition and Trade*: fuel prices reduce ride-hail trips more than taxi trips because ride-hail drivers can cut supply.
 
