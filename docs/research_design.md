@@ -44,7 +44,7 @@ Each item is to be read in the primary source before it is cited in a paper.
 
 **Cells.** Taxi zone z by 15-minute bin b. Demand d(z,b) is the number of trips requested in bin b (by `request_datetime`) with pickup in zone z. Supply s(z,b) is the number of trips that ended in bin b−1 (by `dropoff_datetime`) with drop-off in zone z: vehicles freed and available in bin b.
 
-**Travel times.** c(i,j) is the median `trip_time`, in minutes, of trips from zone i to zone j in a fixed pre-period: September to November 2021 for the fuel analysis and September to November 2023 for the congestion-fee analysis, so that travel times do not move with the shocks studied. Zone pairs with fewer than 20 trips in the pre-period count as unreachable. Matching within a zone has zero travel cost.
+**Travel times.** c(i,j) is the median `trip_time`, in minutes, of trips from zone i to zone j in a fixed pre-period: September to November 2021 for the fuel analysis and September to November 2023 for the congestion-fee analysis, so that travel times do not move with the shocks studied. Zone pairs with fewer than 20 trips in the pre-period count as unreachable. Matching within a zone has zero travel cost. For the robustness version of test 2 (section 5), weeks before the fee use travel times from September to November 2024 and weeks after it use travel times from September to November 2025, the same months one year either side of the fee; the 20-trip rule applies in each period.
 
 **Matching problem.** For each bin, γ(i,j) ≥ 0 is the number of freed vehicles in zone i assigned to requests in zone j, allowed only when c(i,j) ≤ 15 minutes. The linear programme is
 
@@ -82,6 +82,8 @@ Y(z,w) = α(z) + δ(w) + β · CRZ(z) · Post(w) + ε.
 
 Prediction: β < 0 for the unmatched share. The fee lowers ride-hail requests in the zone, mostly short and low-fare trips (Zhang, Sang and Wu 2025, pp. 18-19), while longer trips, which bring vehicles into the zone from elsewhere, are largely unaffected. Requests in the zone then fall more than the vehicles freed there, so each request has more freed vehicles nearby. With travel times held fixed, this prediction excludes any gain from faster traffic. An event study by month (December 2024 as reference) checks for movement before the fee. Placebo: the same regression with a false start on 1 July 2024, using 2024 data only.
 
+*Robustness: travel times after the fee.* The same regression with the outcomes recomputed from the period-specific travel times (section 4). This version adds any change in travel times between the two periods, so it includes the effect of faster traffic in the zone, along with any citywide change in traffic that the week effects do not remove. Prediction: β more negative than in the main version. The gap between the two estimates is reported as the part of the efficiency change that comes from travel times. This version is not part of the Holm adjustment.
+
 **Test 3 (main): fuel costs and market efficiency.** Zone-week panel, January 2022 to December 2024. Exposure X(z) is the empty travel per matched request in zone z in September to November 2021, standardised across zones. Fuel f(w) is 100 times the log of the EIA weekly New York City price of regular gasoline in week w.
 
 Y(z,w) = α(z) + δ(w) + γ1 · X(z) · f(w) + γ2 · X(z) · f(w) · After(w) + ε,
@@ -98,7 +100,7 @@ where After(w) = 1 from the week starting 19 December 2022, when the per-mile mi
 - Driver pay rules and fuel prices moved together in 2022, so the dated breaks in test 3 rely on the exact rule dates.
 - Electric vehicles reduce the fuel exposure of part of the fleet over time, and the trip records cannot separate them.
 - Lyft credited riders $1.50, offsetting the fee, during January 2025, with each credit redeemable within one week; Uber gave no credit (Zhang, Sang and Wu 2025, p. 2). The paper gives no exact start and end dates, so test 1 reports Lyft with and without the weeks of 6 January to 2 February 2025.
-- The toll raised traffic speeds in the zone: average speeds rose about 15% and travel times on trips to or within the zone fell about 8% (Cook et al. 2025, as summarised in Zhang, Sang and Wu 2025). Travel times in the matching model are fixed at the pre-period, so test 2 measures the change in where requests and freed vehicles are, not the effect of faster travel. Whether to add a version with post-fee travel times is an open choice (section 7).
+- The toll raised traffic speeds in the zone: average speeds rose about 15% and travel times on trips to or within the zone fell about 8% (Cook et al. 2025, as summarised in Zhang, Sang and Wu 2025). Travel times in the matching model are fixed at the pre-period, so test 2 measures the change in where requests and freed vehicles are, not the effect of faster travel. A robustness version with travel times measured after the fee adds that effect (section 5).
 - Supply is inferred from drop-offs. Drivers who log on, log off or wait without a trip are not observed.
 - Recovery from COVID-19 dominates 2020 and 2021, which argues for starting the fuel analysis in 2021 or later.
 
@@ -111,7 +113,7 @@ where After(w) = 1 from the week starting 19 December 2022, when the per-mile mi
 5. **Windows:** congestion fee, January 2024 to December 2025 (a full year either side of 5 January 2025, so seasons can be compared); fuel, January 2022 to December 2024 (after the recovery from COVID-19, covering the 2022 price spike and both pay-rule changes).
 6. **Fuel price series:** the US Energy Information Administration's weekly New York City retail price of regular gasoline is the main series; NYSERDA's weekly series is a robustness check.
 7. **Comparison city:** Chicago is used only for one descriptive comparison of fuel-cost pass-through, where the platforms added a fuel surcharge in 2022, not for the main tests.
-8. **Open: travel times after the fee.** Test 2 holds travel times at their 2023 values. A second version with travel times measured after the fee would add the effect of faster traffic; to decide before the freeze.
+8. **Travel times after the fee (decided 20 November 2026):** test 2 keeps travel times fixed at their 2023 values, and a robustness version uses travel times from September to November 2024 before the fee and September to November 2025 after it (sections 4 and 5).
 
 ## 8. Literature (checked 17 November 2026)
 
