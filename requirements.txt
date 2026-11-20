@@ -1,0 +1,4 @@
+numpy
+pyshp
+shapely
+pyproj

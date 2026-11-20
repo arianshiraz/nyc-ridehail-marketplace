@@ -1,0 +1,20 @@
+# Raw data: provenance
+
+Raw downloads are not committed. Each collection is archived with checksums in `_data_archive/nyc-ridehail-marketplace/<date>/` (outside this repository). Files are never edited; a correction means a new download.
+
+## Zone geography (downloaded 20 November 2026)
+
+| Folder / file | Source | URL |
+|---|---|---|
+| `tlc_zones/taxi_zones.zip` | NYC Taxi and Limousine Commission, taxi zone shapefile (263 zones, NAD83 New York Long Island State Plane, US feet) | https://d37ci6vzurychx.cloudfront.net/misc/taxi_zones.zip |
+| `tlc_zones/taxi_zone_lookup.csv` | TLC taxi zone lookup table (265 rows, including 264 "Unknown" and 265 "Outside of NYC") | https://d37ci6vzurychx.cloudfront.net/misc/taxi_zone_lookup.csv |
+| `mta_cbd/cbd_taxi_zones_yfdc-w5jh.csv` and `_metadata.json` | Metropolitan Transportation Authority, "MTA Central Business District Taxi Zones", data.ny.gov dataset yfdc-w5jh: the taxi zones the MTA treats as inside the Central Business District | https://data.ny.gov/d/yfdc-w5jh |
+| `mta_cbd/cbd_geofence_srxy-5nxn.geojson` and `_metadata.json` | MTA, "MTA Central Business District Geofence: Beginning June 2024", data.ny.gov dataset srxy-5nxn | https://data.ny.gov/d/srxy-5nxn |
+| `nyc_centerline/streets_60_96_manhattan.geojson` | NYC Department of City Planning street centerline (NYC Open Data dataset inkn-q76z), Manhattan segments named E/W 60 ST and E/W 96 ST | https://data.cityofnewyork.us/d/inkn-q76z |
+| `nyc_centerline/cscl_metadata.json` | Metadata of the centerline dataset | as above |
+
+The centerline file was retrieved through the Socrata API with the filter `boroughcode='1' AND full_street_name in('E  60 ST','W  60 ST','E  96 ST','W  96 ST')` (the source names contain two spaces).
+
+## Literature
+
+`literature/` holds copies of papers read for the design. They are not data and are not redistributed.

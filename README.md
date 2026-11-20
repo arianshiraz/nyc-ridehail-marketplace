@@ -4,6 +4,14 @@ New York City's Uber and Lyft trips face two cost shocks that reach them through
 
 > **Status:** research design frozen on 20 November 2026 ([`docs/research_design.md`](docs/research_design.md), git tag `design-frozen-2026-11-20`), before any trip outcome data were downloaded.
 
+## Pipeline
+
+| Script | What it does |
+|---|---|
+| `code/01_classify_zones.py` | Assigns each taxi zone to the congestion zone, the 60th to 96th Street buffer, the airports or the comparison group, and checks the result against the MTA's list ([`data/classification/`](data/classification/README.md)) |
+
+Requirements: [`requirements.txt`](requirements.txt). Raw data sources: [`data/raw/README.md`](data/raw/README.md).
+
 ## Author and license
 
 Arian Nasrollahi Shiraz. Code is released under the [MIT License](LICENSE). Downloaded data are not committed.
