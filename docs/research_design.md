@@ -135,4 +135,4 @@ Implication for the design: the volume and fare effects of the congestion fee, i
 
 ## 9. Amendments
 
-None as of the freeze.
+**Amendment 1 (20 November 2026): island zones left out of the congestion zone.** Applying the zone rule of section 5 put taxi zones 103, 104 and 105 ("Governor's Island/Ellis Island/Liberty Island") in the congestion zone, because they are Manhattan zones south of 60th Street. These islands have no road connection to the Manhattan street grid, and the MTA's own list of taxi zones in the Central Business District (data.ny.gov dataset yfdc-w5jh) does not include them. From this amendment, the three zones are left out of tests 1 and 2, the two tests that use the congestion-zone classification. With this change the classification matches the MTA list zone for zone (38 zones). The amendment was made after the classification was built and before any trip outcome data were downloaded. Tests 1 and 2 are also reported under the frozen rule, with the three zones in the congestion zone.

@@ -15,6 +15,11 @@ Geometry:
   vertices (first principal axis). A centroid's signed distance from that
   line is positive on the north side (towards higher street numbers).
 
+Amendment 1 (20 November 2026, research design section 9): zones 103, 104
+and 105 (Governor's, Ellis and Liberty Islands) have no road connection to
+Manhattan and are left out of tests 1 and 2. Column `group` keeps the frozen
+rule; column `group_amended` applies Amendment 1 and is the main version.
+
 Cross-check: the MTA's list of taxi zones in the Central Business District
 (data.ny.gov dataset yfdc-w5jh). Disagreements are reported, not overridden.
 
@@ -40,6 +45,7 @@ RAW = ROOT / "data" / "raw"
 OUT = ROOT / "data" / "classification" / "zone_classification.csv"
 
 AIRPORTS = {1, 132, 138}
+ISLANDS = {103, 104, 105}  # Amendment 1
 NEAR_FT = 1000  # centroids closer than this to a street line are flagged
 
 
@@ -145,7 +151,9 @@ def main():
             "centroid_y_ft": round(z["centroid"].y, 1),
             "dist_north_of_60th_ft": round(d60, 1),
             "dist_north_of_96th_ft": round(d96, 1),
-            "group": group, "in_mta_cbd_list": int(in_mta),
+            "group": group,
+            "group_amended": "excluded_island" if zid in ISLANDS else group,
+            "in_mta_cbd_list": int(in_mta),
             "note": "; ".join(notes)})
     OUT.parent.mkdir(parents=True, exist_ok=True)
     with open(OUT, "w", encoding="utf-8", newline="\n") as fh:
@@ -155,7 +163,13 @@ def main():
     counts = {}
     for r in rows:
         counts[r["group"]] = counts.get(r["group"], 0) + 1
-    print("groups:", counts)
+    print("groups (frozen rule):", counts)
+    amended = {}
+    for r in rows:
+        amended[r["group_amended"]] = amended.get(r["group_amended"], 0) + 1
+    print("groups (Amendment 1):", amended)
+    crz_amended = {r["location_id"] for r in rows if r["group_amended"] == "crz"}
+    print("Amendment 1 matches MTA list:", crz_amended == mta)
     print("MTA list:", len(mta), "zones;", "missing from shapefile:",
           sorted(mta - set(zones)))
     for r in rows:
