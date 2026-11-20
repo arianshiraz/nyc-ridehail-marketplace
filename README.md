@@ -2,7 +2,7 @@
 
 New York City's Uber and Lyft trips face two cost shocks that reach them through different channels: a $1.50 per-trip congestion fee paid by riders from January 2025, and fuel costs paid by drivers, whose minimum pay is set by the city. This project measures who bears each cost and whether they change how well drivers and riders are matched across the city, using an optimal transport model of the matching problem on the city's public trip records.
 
-> **Status:** research design in draft ([`docs/research_design.md`](docs/research_design.md)), not frozen. No trip outcome data examined.
+> **Status:** research design frozen on 20 November 2026 ([`docs/research_design.md`](docs/research_design.md), git tag `design-frozen-2026-11-20`), before any trip outcome data were downloaded.
 
 ## Author and license
 

@@ -2,7 +2,7 @@
 
 Research design
 
-**Status:** draft of 17 November 2026, not frozen. No trip outcome data have been downloaded or examined. The design and the exposure measures are frozen, with a dated commit, before any outcome is analysed. Later changes are logged as dated amendments.
+**Status:** frozen on 20 November 2026 (git tag `design-frozen-2026-11-20`). No trip outcome data had been downloaded or examined at the freeze. Any later change is logged as a dated amendment in section 9, and results are reported under both the frozen and the amended specification.
 
 ## 1. Questions
 
@@ -104,7 +104,7 @@ where After(w) = 1 from the week starting 19 December 2022, when the per-mile mi
 - Supply is inferred from drop-offs. Drivers who log on, log off or wait without a trip are not observed.
 - Recovery from COVID-19 dominates 2020 and 2021, which argues for starting the fuel analysis in 2021 or later.
 
-## 7. Design choices (decided 17 November 2026)
+## 7. Design choices (decided 17 and 20 November 2026)
 
 1. **Main question:** market efficiency (question 2). Its pre-specified main tests are tests 2 and 3 (section 5). Question 1 for the congestion fee becomes a replication of published work (section 8); fuel-cost incidence (test 4) and question 3 are secondary.
 2. **Cells:** taxi zones by 15-minute bins.
@@ -132,3 +132,7 @@ Found but read only through search summaries (to read in full before citing):
 - Weinandy and Ryan (2021), *Journal of Industry, Competition and Trade*: fuel prices reduce ride-hail trips more than taxi trips because ride-hail drivers can cut supply.
 
 Implication for the design: the volume and fare effects of the congestion fee, including who bears it, are already studied with the same trip records. What the found literature does not do is measure the fee's or fuel costs' effect on how well supply and demand line up (the optimal transport measures and their dual values), or how fuel costs pass through under a regulated minimum pay rule. Question 1 for the congestion fee becomes a replication and a check; the contribution lies in question 2, in fuel-cost incidence under the pay rule, and in question 3.
+
+## 9. Amendments
+
+None as of the freeze.
