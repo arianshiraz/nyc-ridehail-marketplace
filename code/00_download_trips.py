@@ -3,7 +3,9 @@ December 2025 (52 monthly parquet files, about 24 GB).
 
 The files are too large for the repository drive, so they are stored in
 TRIPS_DIR (environment variable; default E:/research-data/nyc-ridehail-marketplace/tlc_hvfhv).
-Existing files whose size matches the server's Content-Length are skipped.
+Existing files whose size matches the server's Content-Length are skipped;
+a partial download (.part) is resumed with an HTTP range request, and each
+file is retried up to 10 times.
 Each completed download is logged to download_log.csv in TRIPS_DIR with the
 URL, size, the server's Last-Modified date, download time and SHA-256.
 
@@ -39,17 +41,29 @@ def head(url):
 
 
 def fetch(url, dest, size):
+    """Download to a .part file, resuming from its current length if present."""
     part = dest.with_suffix(".parquet.part")
-    h = hashlib.sha256()
-    req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=120) as r, open(part, "wb") as f:
-        for chunk in iter(lambda: r.read(1 << 20), b""):
-            f.write(chunk)
-            h.update(chunk)
+    start = part.stat().st_size if part.exists() else 0
+    if start > size:
+        part.unlink()
+        start = 0
+    headers = dict(UA)
+    if start:
+        headers["Range"] = f"bytes={start}-"
+    req = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(req, timeout=120) as r:
+        if start and r.status != 206:      # server ignored the range: restart
+            start = 0
+        with open(part, "ab" if start else "wb") as f:
+            for chunk in iter(lambda: r.read(1 << 20), b""):
+                f.write(chunk)
     got = part.stat().st_size
     if got != size:
-        part.unlink()
-        raise IOError(f"{dest.name}: got {got} bytes, expected {size}")
+        raise IOError(f"{dest.name}: have {got} of {size} bytes")
+    h = hashlib.sha256()
+    with open(part, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
     part.replace(dest)
     return h.hexdigest()
 
@@ -69,16 +83,16 @@ def main(first="2021-09", last="2025-12"):
             if dest.exists() and dest.stat().st_size == size:
                 print(f"{ym}: present, skipped", flush=True)
                 continue
-            for attempt in range(1, 4):
+            for attempt in range(1, 11):
                 try:
                     t0 = time.time()
                     sha = fetch(url, dest, size)
                     break
-                except Exception as e:  # network errors: retry up to 3 times
+                except Exception as e:  # network errors: retry up to 10 times
                     print(f"{ym}: attempt {attempt} failed: {e}", flush=True)
-                    if attempt == 3:
+                    if attempt == 10:
                         raise
-                    time.sleep(30)
+                    time.sleep(min(30 * attempt, 300))
             w.writerow([dest.name, url, size, modified,
                         datetime.now(timezone.utc).isoformat(timespec="seconds"), sha])
             fh.flush()

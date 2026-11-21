@@ -1,4 +1,9 @@
 numpy
+pandas
+pyarrow
+openpyxl
+xlrd
 pyshp
 shapely
 pyproj
+pywin32
