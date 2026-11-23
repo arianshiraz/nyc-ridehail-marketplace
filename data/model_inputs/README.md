@@ -1,0 +1,36 @@
+# Matching model inputs
+
+Built on 23 November 2026 by `code/04_build_cells.py` from the 52 monthly trip-record files, following section 4 of the research design (frozen on 20 November 2026). No outcome of the pre-specified tests has been computed.
+
+## Trip filter
+
+A trip is used if its pickup and drop-off zones are both in 1 to 263, its `trip_miles`, `trip_time` and `base_passenger_fare` are positive, and `access_a_ride_flag` is not "Y". The flag is blank for about half the records and "N" for most of the rest; only "Y" marks a paratransit trip.
+
+Of 991,493,780 trips, 948,109,183 (95.6%) pass. The kept share is between 94.2% and 96.4% in every monthly file. Most removed trips have an unknown zone (264 or 265): 41,808,940 trips, 4.2%. Fares that are not positive remove 967,890 trips, paratransit 507,399, distances that are not positive 160,400 and times that are not positive 158; a trip can fail several filters. Counts by file are in [`../inventory/trip_filters.csv`](../inventory/trip_filters.csv).
+
+## Cells (not committed)
+
+One row per taxi zone and 15-minute bin with at least one request or freed vehicle: `d` is the number of trips requested in the bin with pickup in the zone, `s` the number of trips that ended in the zone in the previous bin. The 52 monthly partitions (174 MB of parquet) are kept with the trip files, in `E:/research-data/nyc-ridehail-marketplace/derived/cells/` (set by `DERIVED_DIR`), and are rebuilt by the script.
+
+[`../inventory/cell_summary.csv`](../inventory/cell_summary.csv) gives the count of cells, bins and zones and the totals of `d` and `s` by month. Checks:
+
+- Requests counted in cells total 948,107,309, which is 1,874 fewer than the trips kept: requests made in August 2021 whose trips are in the September 2021 file fall before the first bin.
+- Every month has all its 15-minute bins except March of each year, which lacks 3: timestamps are local clock time, and the hour skipped when daylight saving time starts has (almost) no records. In November the repeated hour is counted once, so its bins hold two hours of trips.
+- The first bin, 1 September 2021 00:00, has no freed vehicles because no August 2021 file is used.
+
+## Travel times (committed)
+
+`travel_times_sepnov{year}.csv` for 2021, 2023, 2024 and 2025: for each origin and destination zone, the number of trips requested from September to November of that year, the median `trip_time` in minutes, and `reachable` = 1 if the pair has at least 20 trips. The matching model sets travel within a zone to zero, as the design specifies, and allows a match only where the median is at most 15 minutes.
+
+| Period | Zone pairs | Pairs with 20+ trips | Share of trips in those pairs | Of those, a match is allowed |
+|---|---|---|---|---|
+| Sep-Nov 2021 | 62,476 | 45,841 | 99.7% | 4,332 |
+| Sep-Nov 2023 | 62,625 | 47,279 | 99.8% | 3,890 |
+| Sep-Nov 2024 | 62,876 | 47,723 | 99.8% | 3,861 |
+| Sep-Nov 2025 | 62,806 | 47,701 | 99.8% | 3,808 |
+
+The last column counts pairs with at least 20 trips whose median is at most 15 minutes, plus zones paired with themselves that have at least 20 trips within the zone (about 250 of the 263 zones). The design sets travel within a zone to zero but does not say whether the 20-trip rule also applies within a zone; this is to be settled before the matching model is run.
+
+The 2021 table is used for the fuel analysis (test 3), the 2023 table for the congestion-fee analysis (test 2), and the 2024 and 2025 tables for the robustness version of test 2.
+
+The within-zone median trip is about 6 minutes in each period. The design's zero cost for matches within a zone therefore understates empty travel for those matches; this follows the frozen specification and is noted here for the results.

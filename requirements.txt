@@ -1,6 +1,7 @@
 numpy
 pandas
 pyarrow
+duckdb
 openpyxl
 xlrd
 pyshp

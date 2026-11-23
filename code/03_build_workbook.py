@@ -7,7 +7,7 @@ sheet lists each monthly file with its size, row count and checksum. After savin
 recalculated in Excel through COM automation and scanned for formula errors; the script stops if
 any are found.
 
-Run: py -3 code/03_build_workbook.py   (needs Excel and pywin32; run 02_check_trip_files.py first)
+Run: py -3 code/03_build_workbook.py   (needs Excel and pywin32; run 02 and 04 first)
 """
 from datetime import date
 from pathlib import Path
@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
 CLS = ROOT / "data" / "classification"
 INV = ROOT / "data" / "inventory"
+MODEL = ROOT / "data" / "model_inputs"
 OUT = ROOT / "data" / "project_data_workbook.xlsx"
 FONT, BLUE, BLACK = "Arial", "0000FF", "000000"
 HEAD_FILL = PatternFill("solid", start_color="1F3864")
@@ -263,6 +264,81 @@ def trips(wb):
           widths={"column": 26, "type": 22})
 
 
+def model_inputs(wb):
+    ws = wb.create_sheet("Trip_Filters")
+    meta(ws, "data/inventory/trip_filters.csv, written by code/04_build_cells.py: trips removed by each filter of "
+             "research design section 4, by monthly file (a trip can fail several filters)",
+         "Built 23 November 2026", "primary (counts from the TLC files)")
+    f = pd.read_csv(INV / "trip_filters.csv", dtype={"file_month": str})
+    f["kept_share"] = None
+    last = table(ws, f, widths={"file_month": 12}, black={"kept_share"})
+    k, n, ks = col_letter(f, "kept"), col_letter(f, "rows_in_file"), col_letter(f, "kept_share")
+    for r in range(H + 1, last + 1):
+        ws[f"{ks}{r}"] = f"={k}{r}/{n}{r}"
+        ws[f"{ks}{r}"].font = Font(name=FONT, color=BLACK)
+        ws[f"{ks}{r}"].number_format = "0.00%"
+    tot = last + 2
+    ws.cell(row=tot, column=1, value="total").font = Font(name=FONT, bold=True)
+    for c in range(2, len(f.columns)):
+        L = get_column_letter(c)
+        ws[f"{L}{tot}"] = f"=SUM({L}{H + 1}:{L}{last})"
+        ws[f"{L}{tot}"].font = Font(name=FONT, color=BLACK, bold=True)
+        ws[f"{L}{tot}"].number_format = "#,##0"
+    ws[f"{ks}{tot}"] = f"={k}{tot}/{n}{tot}"
+    ws[f"{ks}{tot}"].font = Font(name=FONT, color=BLACK, bold=True)
+    ws[f"{ks}{tot}"].number_format = "0.00%"
+    kept_total = f"Trip_Filters!{k}{tot}"
+
+    ws = wb.create_sheet("Cell_Summary")
+    meta(ws, "data/inventory/cell_summary.csv, written by code/04_build_cells.py: zone by 15-minute cells with "
+             "requests (d) or freed vehicles (s), by month of the bin", "Built 23 November 2026",
+         "primary (counts from the TLC files)")
+    c = pd.read_csv(INV / "cell_summary.csv", dtype={"month": str})
+    c["expected_bins"] = None
+    last = table(ws, c, widths={"month": 10}, black={"expected_bins"})
+    m, eb = col_letter(c, "month"), col_letter(c, "expected_bins")
+    for r in range(H + 1, last + 1):
+        ws[f"{eb}{r}"] = f'=DAY(EOMONTH(DATEVALUE({m}{r}&"-01"),0))*96'
+        ws[f"{eb}{r}"].font = Font(name=FONT, color=BLACK)
+    tot = last + 2
+    ws.cell(row=tot, column=1, value="total").font = Font(name=FONT, bold=True)
+    for name in ("cells", "total_d", "total_s"):
+        L = col_letter(c, name)
+        ws[f"{L}{tot}"] = f"=SUM({L}{H + 1}:{L}{last})"
+        ws[f"{L}{tot}"].font = Font(name=FONT, color=BLACK, bold=True)
+        ws[f"{L}{tot}"].number_format = "#,##0"
+    d = col_letter(c, "total_d")
+    rows = [("trips kept by the filter (Trip_Filters)", f"={kept_total}"),
+            ("requests counted in cells minus trips kept", f"={d}{tot}-{kept_total}")]
+    for i, (label, fml) in enumerate(rows, start=tot + 2):
+        ws.cell(row=i, column=1, value=label).font = Font(name=FONT)
+        ws.cell(row=i, column=2, value=fml).font = Font(name=FONT, color=BLACK)
+        ws.cell(row=i, column=2).number_format = "#,##0"
+    ws.column_dimensions["A"].width = 44
+
+    ws = wb.create_sheet("Travel_Times_Summary")
+    meta(ws, "data/model_inputs/travel_times_sepnov{year}.csv, written by code/04_build_cells.py: median trip time "
+             "by origin and destination zone, September to November of each year; summary computed by this script",
+         "Built 23 November 2026", "primary (derived from the TLC files)")
+    rows = []
+    for y in (2021, 2023, 2024, 2025):
+        t = pd.read_csv(MODEL / f"travel_times_sepnov{y}.csv")
+        r = t[t["reachable"] == 1]
+        within = r[(r["median_minutes"] <= 15) | (r["origin_zone"] == r["dest_zone"])]
+        rows.append({"period": f"Sep-Nov {y}", "zone_pairs_observed": len(t), "trips": int(t["trips"].sum()),
+                     "pairs_with_20_plus_trips": len(r), "trips_in_those_pairs": int(r["trips"].sum()),
+                     "pairs_reachable_within_15_min": len(within),
+                     "median_of_pair_medians_min": round(float(r["median_minutes"].median()), 2)})
+    t = pd.DataFrame(rows)
+    t["share_of_trips_in_20_plus_pairs"] = None
+    last = table(ws, t, widths={"period": 14}, black={"share_of_trips_in_20_plus_pairs"})
+    a, b, sh = col_letter(t, "trips_in_those_pairs"), col_letter(t, "trips"), col_letter(t, "share_of_trips_in_20_plus_pairs")
+    for r in range(H + 1, last + 1):
+        ws[f"{sh}{r}"] = f"={a}{r}/{b}{r}"
+        ws[f"{sh}{r}"].font = Font(name=FONT, color=BLACK)
+        ws[f"{sh}{r}"].number_format = "0.00%"
+
+
 def recalc_and_check(path):
     import win32com.client
     xl = win32com.client.DispatchEx("Excel.Application")
@@ -299,7 +375,10 @@ def main():
               ("Fuel_NYSERDA_Weekly", "NYSERDA weekly New York City average gasoline price."),
               ("Fuel_Monthly_Compare", "Monthly means of both series, September 2021 to December 2025, their difference and correlation (formulas)."),
               ("Trip_Files", "Each monthly trip-record file: size, rows, row groups, columns, server date, SHA-256 and check against the download log."),
-              ("Trip_Columns", "Column names and types in each monthly trip-record file.")]
+              ("Trip_Columns", "Column names and types in each monthly trip-record file."),
+              ("Trip_Filters", "Trips removed by each filter of the design, by monthly file, and the share kept (formula)."),
+              ("Cell_Summary", "Zone by 15-minute cells by month: count, requests (d), freed vehicles (s); check against trips kept (formulas)."),
+              ("Travel_Times_Summary", "Zone-pair travel-time matrices for the four September to November periods: coverage and reachability.")]
     wb = Workbook()
     readme(wb, sheets)
     sources(wb)
@@ -307,6 +386,7 @@ def main():
     coverage(wb, z, zlast)
     fuel(wb)
     trips(wb)
+    model_inputs(wb)
     for ws in wb.worksheets:
         for row in ws.iter_rows():
             for c in row:
