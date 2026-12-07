@@ -1,0 +1,42 @@
+# Results
+
+Results of the pre-specified tests in [`research_design.md`](research_design.md) (frozen on 20 November 2026, with Amendments 1 and 2). Each section is dated. Tables are in `output/tables/`, figures in `output/figures/`.
+
+## Test 2: the congestion fee and market efficiency (run 7 December 2026)
+
+**Main result.** After the fee started, the share of requests that the matching model leaves unmatched rose in the congestion zone relative to the rest of the city, against the prediction of a fall. The difference-in-differences estimate is +0.41 percentage points (zone-clustered standard error 0.14; t-distribution p = 0.005; wild cluster restricted bootstrap p = 0.007, 9,999 draws). Before the fee the unmatched share in the congestion zone averaged 13.8%, so the rise is about 3% of its level. The sample has 38 congestion-zone zones and 207 comparison zones over 104 weeks (25,449 zone-weeks). The test is two-sided, so it rejects no effect; the Holm adjustment across tests 2 and 3 waits for test 3.
+
+![Event study of the unmatched share](../output/figures/fig1_test2_eventstudy.png)
+
+**Timing.** The monthly event study does not show a change at the fee's start. Relative to December 2024, the months of 2024 average +0.30 points and January to September 2025 average +0.50 points, with every interval covering zero; October to December 2025 average +1.18 points, and November and December 2025 are the only months whose intervals exclude zero. Leaving out October to December 2025, which is not a pre-specified check, gives +0.23 points (standard error 0.15; bootstrap p = 0.15). The significant main estimate therefore rests mostly on the last three months of the sample, and these data do not say what changed then. December 2024 is a low month for the congestion zone relative to the others, which shifts every event-study coefficient up by the same amount but does not affect the main estimate.
+
+**Placebo.** A false start on 1 July 2024, estimated on 2024 weeks only, gives -0.21 points (standard error 0.19; bootstrap p = 0.30).
+
+**Travel times after the fee (pre-specified robustness).** Recomputing the outcome with travel times from September to November 2024 before the fee and September to November 2025 after it gives +0.25 points (standard error 0.33; bootstrap p = 0.49). The design predicted a more negative estimate than the main one, because this version includes faster traffic in the zone; the point estimate is 0.16 points lower, but the difference is far inside the sampling error, so the data cannot separate a travel-time effect.
+
+**Other robustness checks.**
+
+| Version | Estimate (points) | Standard error | Bootstrap p |
+|---|---|---|---|
+| Main (travel weight 1/10, 2023 travel times) | +0.41 | 0.14 | 0.007 |
+| Travel weight 1/5 | +0.73 | 0.17 | below 0.001 |
+| Travel weight 1/20 | +0.35 | 0.10 | 0.001 |
+| 20-trip rule within zones (Amendment 2 alternative) | +0.41 | 0.14 | 0.005 |
+| Frozen zone rule, island zones in the congestion zone (Amendment 1 alternative) | +0.40 | 0.14 | 0.007 |
+
+The island zones have no requests in these weeks, so the frozen rule changes only the zone count (39 instead of 38).
+
+**Secondary outcomes** (same regression):
+
+| Outcome | Estimate | Standard error | Bootstrap p | Pre-fee mean, congestion zone |
+|---|---|---|---|---|
+| Idle share of freed vehicles | +0.18 points | 0.12 | 0.16 | 7.9% |
+| Empty travel per matched request (minutes) | +0.033 | 0.009 | below 0.001 | 0.65 |
+| Observed median wait (minutes) | -0.18 | 0.014 | below 0.001 | 3.74 |
+| Value of an extra request | +0.0051 | 0.0020 | 0.015 | 0.654 |
+
+The observed wait, measured from the trip records rather than the model, fell by about 11 seconds (5% of its level) in the congestion zone relative to the rest of the city. In the model, the value of an extra request and the value of an extra vehicle in the same zone are equal in every bin with a request (they differ in 2 of 740,887 bins checked in March 2024), because a match within a zone costs nothing; the two are not separate measures under this design, and only one is reported.
+
+**Zones reported separately.** The 12 buffer zones (Manhattan between 60th and 96th Streets) show -0.51 points against the comparison zones (standard error 0.23; bootstrap p = 0.04). The 3 airport zones show +0.20 points (standard error 0.35); with three treated clusters this estimate is not informative.
+
+**Limits.** The matching model holds travel times fixed in the main version and gives matches within a zone no cost, so its unmatched share measures the balance of requests and freed vehicles across zones, not service quality as riders experience it. The model's unmatched share rose while the observed wait fell. The estimates compare zones inside and outside the congestion zone; they do not identify the effect of the fee alone, because the car toll started on the same day and changed traffic in the same zones.

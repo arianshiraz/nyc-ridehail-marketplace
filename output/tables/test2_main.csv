@@ -1,0 +1,2 @@
+term,coef,se_cluster,t,p_t,n,clusters,p_wcr_boot,boot_draws,label,outcome,treated_zones,control_zones,weeks,pre_mean_treated
+treated_x_post,0.00406518,0.00143958,2.82386,0.00513682,25449,245,0.00720072,9999,main,unmatched_share,38,207,104,0.137657

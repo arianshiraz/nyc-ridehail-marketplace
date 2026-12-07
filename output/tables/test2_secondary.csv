@@ -1,0 +1,8 @@
+term,coef,se_cluster,t,p_t,n,clusters,p_wcr_boot,boot_draws,label,outcome,treated_zones,control_zones,weeks,pre_mean_treated
+treated_x_post,0.001763,0.00120717,1.46044,0.145455,25384,245,0.161216,9999,secondary outcome,idle_share,38,207,104,0.0786763
+treated_x_post,0.0334193,0.00932887,3.58235,0.000411279,25325,244,0.00030003,9999,secondary outcome,empty_travel,38,206,104,0.651493
+treated_x_post,-0.181492,0.0136105,-13.3347,7.75765e-31,25449,245,0,9999,secondary outcome,observed_wait_min,38,207,104,3.73778
+treated_x_post,0.00506085,0.00198153,2.55401,0.011258,25449,245,0.0146015,9999,secondary outcome,value_request,38,207,104,0.65382
+treated_x_post,0.00506085,0.00198153,2.55401,0.011258,25449,245,0.0146015,9999,secondary outcome,value_vehicle,38,207,104,0.65382
+treated_x_post,-0.00508205,0.00232678,-2.18415,0.0300176,22745,219,0.0434043,9999,buffer zones against comparison,unmatched_share,12,207,104,0.135381
+treated_x_post,0.00201227,0.00352202,0.57134,0.568383,21724,210,0.690569,9999,airport zones against comparison,unmatched_share,3,207,104,0.224362

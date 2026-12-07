@@ -1,0 +1,2 @@
+term,coef,se_cluster,t,p_t,n,clusters,p_wcr_boot,boot_draws,label,outcome,treated_zones,control_zones,weeks,pre_mean_treated
+treated_x_post,-0.00205419,0.00189845,-1.08204,0.280305,12724,245,0.29893,9999,"placebo start 2024-07-01, 2024 only",unmatched_share,38,207,52,0.139032

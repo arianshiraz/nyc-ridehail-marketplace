@@ -15,6 +15,9 @@ New York City's Uber and Lyft trips face two cost shocks that reach them through
 | `code/05_match.py` | The matching linear programme for one 15-minute bin, solved with HiGHS: unmatched requests, idle vehicles, empty travel and the value of an extra request or vehicle by zone; `--selftest` checks a three-zone example with a known solution |
 | `code/06_run_matching.py` | Runs the matching model for every bin in each configuration the design needs (main, robustness and amendment alternatives) |
 | `code/07_zone_week.py` | Aggregates the matching results to the zone-week outcomes of section 4 (unmatched share, idle share, empty travel, values of a request and a vehicle) and computes the observed median wait from the trip records |
+| `code/inference.py` | Two-way fixed-effects regressions with zone-clustered errors and the wild cluster restricted bootstrap (checked against a brute-force bootstrap) |
+| `code/08_test2.py` | Test 2: main estimate, monthly event study, placebo, robustness and secondary outcomes ([`docs/results.md`](docs/results.md)) |
+| `code/figures.R` | Figures in `output/figures/` from the tables in `output/tables/` |
 | `code/03_build_workbook.py` | Builds [`data/project_data_workbook.xlsx`](data/project_data_workbook.xlsx): one sheet per dataset, recalculated in Excel |
 
 Requirements: [`requirements.txt`](requirements.txt). Raw data sources: [`data/raw/README.md`](data/raw/README.md).

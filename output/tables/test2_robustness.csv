@@ -1,0 +1,6 @@
+term,coef,se_cluster,t,p_t,n,clusters,p_wcr_boot,boot_draws,label,outcome,treated_zones,control_zones,weeks,pre_mean_treated
+treated_x_post,0.00252135,0.0032886,0.766693,0.444005,25449,245,0.489549,9999,travel times after the fee (pre-specified robustness),unmatched_share,38,207,104,0.135879
+treated_x_post,0.00733531,0.00168364,4.35681,1.94496e-05,25449,245,0,9999,lam = 1/5,unmatched_share,38,207,104,0.214696
+treated_x_post,0.00349262,0.00103163,3.38552,0.000827793,25449,245,0.00060006,9999,lam = 1/20,unmatched_share,38,207,104,0.0960101
+treated_x_post,0.00411793,0.00138766,2.96755,0.00330041,25449,245,0.00490049,9999,20-trip rule within zones (Amendment 2 alternative),unmatched_share,38,207,104,0.143428
+treated_x_post,0.00403283,0.00142288,2.83428,0.00497593,25504,246,0.00660066,9999,frozen classification (Amendment 1 alternative),unmatched_share,39,207,104,0.149482
