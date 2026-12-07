@@ -34,3 +34,7 @@ In addition, each of the 263 zones can be matched with itself. Under the 20-trip
 The 2021 table is used for the fuel analysis (test 3), the 2023 table for the congestion-fee analysis (test 2), and the 2024 and 2025 tables for the robustness version of test 2.
 
 The within-zone median trip is about 6 minutes in each period. The design's zero cost for matches within a zone therefore understates empty travel for those matches; this follows the frozen specification and is noted here for the results.
+
+## Observed wait (zone-week, not committed)
+
+`code/07_zone_week.py --wait` writes the median minutes from request to pickup by pickup zone and week (`DERIVED_DIR/zone_week/observed_wait.parquet`), over the trips that pass the filter above, as section 4 specifies. In 10,245,603 of those trips (1.1%; 6,741,113 Uber and 3,504,490 Lyft) the recorded pickup time is earlier than the request time, by a median of 8 minutes. The design does not address this, so the main measure keeps them. The file also holds their count per zone-week and an alternative median without them, for a check that is not pre-specified. Leaving them out raises the zone-week median by 0.03 minutes on average (median wait about 4.2 minutes), and by more than half a minute in 0.1% of zone-weeks.

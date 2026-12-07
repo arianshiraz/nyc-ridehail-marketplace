@@ -11,7 +11,9 @@ empty_per_match = sum empty minutes / sum matched (a matched-weighted alternativ
 A week counts as complete if all seven days fall inside the configuration's months.
 
 Observed wait (option --wait): median minutes from request_datetime to pickup_datetime of the
-trips requested in zone z in week w, from the trip records with the section 4 filter.
+trips requested in zone z in week w, from the trip records with the section 4 filter, as the design
+specifies (observed_wait_min). 1.1% of kept trips record the pickup before the request (median gap
+8 minutes); an alternative median without them (observed_wait_min_nonneg) and their count are kept.
 
 Usage:
   py -3 code/07_zone_week.py <configuration folder>      e.g. m2023_lam10_within-always
@@ -74,9 +76,12 @@ def observed_wait():
     con.execute(f"""
         COPY (
           SELECT PULocationID AS zone, date_trunc('week', request_datetime) AS week, count(*) AS trips,
-                 median(date_diff('second', request_datetime, pickup_datetime)) / 60.0 AS observed_wait_min
+                 median(date_diff('second', request_datetime, pickup_datetime)) / 60.0 AS observed_wait_min,
+                 count(*) FILTER (WHERE pickup_datetime < request_datetime) AS trips_pickup_before_request,
+                 median(date_diff('second', request_datetime, pickup_datetime))
+                   FILTER (WHERE pickup_datetime >= request_datetime) / 60.0 AS observed_wait_min_nonneg
           FROM read_parquet('{glob}', union_by_name = true)
-          WHERE {KEEP} AND pickup_datetime >= request_datetime
+          WHERE {KEEP}
           GROUP BY 1, 2 ORDER BY 2, 1
         ) TO '{(OUT / "observed_wait.parquet").as_posix()}' (FORMAT parquet)""")
     print("observed wait written")
