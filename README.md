@@ -12,6 +12,8 @@ New York City's Uber and Lyft trips face two cost shocks that reach them through
 | `code/01_classify_zones.py` | Assigns each taxi zone to the congestion zone, the 60th to 96th Street buffer, the airports or the comparison group, and checks the result against the MTA's list ([`data/classification/`](data/classification/README.md)) |
 | `code/02_check_trip_files.py` | Checks every trip file against its logged SHA-256 and writes an inventory of rows and columns from the file footers ([`data/inventory/`](data/inventory/)) |
 | `code/04_build_cells.py` | Applies the trip filter and builds the model inputs: requests and freed vehicles by taxi zone and 15-minute bin, and zone-to-zone travel times for September to November of 2021, 2023, 2024 and 2025 ([`data/model_inputs/`](data/model_inputs/README.md)) |
+| `code/05_match.py` | The matching linear programme for one 15-minute bin, solved with HiGHS: unmatched requests, idle vehicles, empty travel and the value of an extra request or vehicle by zone; `--selftest` checks a three-zone example with a known solution |
+| `code/06_run_matching.py` | Runs the matching model for every bin in each configuration the design needs (main, robustness and amendment alternatives) |
 | `code/03_build_workbook.py` | Builds [`data/project_data_workbook.xlsx`](data/project_data_workbook.xlsx): one sheet per dataset, recalculated in Excel |
 
 Requirements: [`requirements.txt`](requirements.txt). Raw data sources: [`data/raw/README.md`](data/raw/README.md).
