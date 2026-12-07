@@ -20,16 +20,16 @@ One row per taxi zone and 15-minute bin with at least one request or freed vehic
 
 ## Travel times (committed)
 
-`travel_times_sepnov{year}.csv` for 2021, 2023, 2024 and 2025: for each origin and destination zone, the number of trips requested from September to November of that year, the median `trip_time` in minutes, and `reachable` = 1 if the pair has at least 20 trips. The matching model sets travel within a zone to zero, as the design specifies, and allows a match only where the median is at most 15 minutes.
+`travel_times_sepnov{year}.csv` for 2021, 2023, 2024 and 2025: for each origin and destination zone, the number of trips requested from September to November of that year, the median `trip_time` in minutes, and `reachable` = 1 if the pair has at least 20 trips. The matching model allows a match between two different zones where the pair has at least 20 trips and a median of at most 15 minutes. A match within a zone is always allowed and has zero travel cost (design section 4 and Amendment 2).
 
-| Period | Zone pairs | Pairs with 20+ trips | Share of trips in those pairs | Of those, a match is allowed |
+| Period | Zone pairs | Pairs with 20+ trips | Share of trips in those pairs | Pairs of different zones where a match is allowed |
 |---|---|---|---|---|
-| Sep-Nov 2021 | 62,476 | 45,841 | 99.7% | 4,332 |
-| Sep-Nov 2023 | 62,625 | 47,279 | 99.8% | 3,890 |
-| Sep-Nov 2024 | 62,876 | 47,723 | 99.8% | 3,861 |
-| Sep-Nov 2025 | 62,806 | 47,701 | 99.8% | 3,808 |
+| Sep-Nov 2021 | 62,476 | 45,841 | 99.7% | 4,082 |
+| Sep-Nov 2023 | 62,625 | 47,279 | 99.8% | 3,638 |
+| Sep-Nov 2024 | 62,876 | 47,723 | 99.8% | 3,611 |
+| Sep-Nov 2025 | 62,806 | 47,701 | 99.8% | 3,557 |
 
-The last column counts pairs with at least 20 trips whose median is at most 15 minutes, plus zones paired with themselves that have at least 20 trips within the zone (about 250 of the 263 zones). The design sets travel within a zone to zero but does not say whether the 20-trip rule also applies within a zone; this is to be settled before the matching model is run.
+In addition, each of the 263 zones can be matched with itself. Under the 20-trip rule, 11 to 13 zones per period would lose that match; Amendment 2 of the research design (7 December 2026) keeps it, and results are also reported with the rule applied within zones.
 
 The 2021 table is used for the fuel analysis (test 3), the 2023 table for the congestion-fee analysis (test 2), and the 2024 and 2025 tables for the robustness version of test 2.
 

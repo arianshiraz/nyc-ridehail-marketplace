@@ -324,10 +324,12 @@ def model_inputs(wb):
     for y in (2021, 2023, 2024, 2025):
         t = pd.read_csv(MODEL / f"travel_times_sepnov{y}.csv")
         r = t[t["reachable"] == 1]
-        within = r[(r["median_minutes"] <= 15) | (r["origin_zone"] == r["dest_zone"])]
+        other = r[(r["median_minutes"] <= 15) & (r["origin_zone"] != r["dest_zone"])]
+        selfp = r[r["origin_zone"] == r["dest_zone"]]
         rows.append({"period": f"Sep-Nov {y}", "zone_pairs_observed": len(t), "trips": int(t["trips"].sum()),
                      "pairs_with_20_plus_trips": len(r), "trips_in_those_pairs": int(r["trips"].sum()),
-                     "pairs_reachable_within_15_min": len(within),
+                     "other_zone_pairs_allowed": len(other),
+                     "zones_with_20_plus_trips_within": len(selfp),
                      "median_of_pair_medians_min": round(float(r["median_minutes"].median()), 2)})
     t = pd.DataFrame(rows)
     t["share_of_trips_in_20_plus_pairs"] = None
