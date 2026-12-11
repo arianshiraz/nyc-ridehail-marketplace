@@ -21,6 +21,9 @@ New York City's Uber and Lyft trips face two cost shocks that reach them through
 | `code/10_map_tables.py` | Zone table for the maps: test 2 group, test 3 exposure and requests by taxi zone |
 | `code/11_pair_week_fares.py` | Zone-pair by week fares, driver pay and rider totals by company, 2024 and 2025 (for test 1) |
 | `code/12_test1.py` | Test 1: who pays the congestion fee, by company, with weighted zone-pair and week effects |
+| `code/00b_download_chicago.py` | Chicago ride-hail totals for the second Wednesday of each month, 2022 to 2024 (comparison for test 4) |
+| `code/13_test4.py` | Test 4 (descriptive): monthly driver pay and base fare per mile in New York, fare per mile in Chicago, and fuel prices |
+| `code/14_q3.py` | Question 3: fare per mile against the value of an extra request in the matching model, 2024 |
 | `code/figures.R` | Figures in `output/figures/` from the tables in `output/tables/` |
 | `code/03_build_workbook.py` | Builds [`data/project_data_workbook.xlsx`](data/project_data_workbook.xlsx): one sheet per dataset, recalculated in Excel |
 
