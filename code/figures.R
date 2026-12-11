@@ -55,3 +55,51 @@ p3 <- ggplot() +
 ggsave("output/figures/fig2_test3_permutation.pdf", p3, width = 7, height = 3.6)
 ggsave("output/figures/fig2_test3_permutation.png", p3, width = 7, height = 3.6, dpi = 200)
 cat("figure 2 written\n")
+
+# Maps: study zones for test 2 and exposure for test 3 (TLC taxi zones; Newark Airport, zone 1, not shown)
+suppressPackageStartupMessages({ library(sf); library(patchwork); library(ggrepel) })
+zones <- st_read("/vsizip/data/raw/tlc_zones/taxi_zones.zip/taxi_zones/taxi_zones.shp", quiet = TRUE)
+mz <- read.csv("output/tables/map_zones.csv")
+zones <- merge(zones, mz, by.x = "LocationID", by.y = "zone_id")
+zones <- zones[zones$LocationID != 1, ]
+grp_lab <- c(crz = "Congestion zone (38 zones)", buffer = "Buffer, 60th to 96th St (12)",
+             airport = "Airports (JFK, LaGuardia)", excluded_island = "Island zones, left out (3)",
+             comparison = "Comparison zones (207)")
+zones$grp <- factor(grp_lab[zones$group_amended], levels = grp_lab)
+grp_col <- setNames(c(okabe[6], okabe[1], okabe[4], "grey60", "grey90"), grp_lab)
+pa <- ggplot(zones) +
+  geom_sf(aes(fill = grp), colour = "white", linewidth = 0.08) +
+  scale_fill_manual(values = grp_col, name = NULL) +
+  labs(title = "A. Who is compared in test 2",
+       subtitle = "The $1.50 fee applies to trips that start, end or pass through the congestion zone.\nThe buffer and airports are reported separately.") +
+  theme_void(base_size = 9) +
+  theme(legend.position = "inside", legend.position.inside = c(0.22, 0.83), legend.key.size = unit(0.35, "cm"),
+        plot.title = element_text(face = "bold", size = 10), plot.subtitle = element_text(colour = "grey30"))
+
+zones$exp_bin <- cut(zones$exposure_min, breaks = c(-0.01, 0.5, 1, 2, 3, Inf),
+                     labels = c("under 0.5", "0.5 to 1", "1 to 2", "2 to 3", "3 or more"))
+exp_col <- c("under 0.5" = "#EAF2F8", "0.5 to 1" = "#B9D6EA", "1 to 2" = "#6FA9D2", "2 to 3" = "#2F7FB8", "3 or more" = okabe[5])
+top <- zones[!is.na(zones$exposure_min), ]
+top <- top[order(-top$exposure_min), ][1:6, ]
+pts <- st_coordinates(st_point_on_surface(st_geometry(top)))
+top_df <- data.frame(x = pts[, 1], y = pts[, 2], lab = sprintf("%s\n%.1f min", sub("/.*$", "", top$zone_name), top$exposure_min))
+pb <- ggplot(zones) +
+  geom_sf(aes(fill = exp_bin), colour = "white", linewidth = 0.08) +
+  scale_fill_manual(values = exp_col, na.value = "grey80", name = "Empty minutes per\nmatched request",
+                    na.translate = TRUE, labels = c(names(exp_col), "airport or no matches")) +
+  geom_text_repel(data = top_df, aes(x = x, y = y, label = lab), size = 2.3, lineheight = 0.9,
+                  min.segment.length = 0, box.padding = 0.5, segment.colour = "grey30", seed = 1) +
+  labs(title = "B. Reliance on empty driving, used in test 3",
+       subtitle = "Sep to Nov 2021. High values mark quiet zones (parks, cemeteries)\nwhose requests are served by cars freed in neighbouring zones.") +
+  theme_void(base_size = 9) +
+  theme(legend.position = "inside", legend.position.inside = c(0.18, 0.8), legend.key.size = unit(0.35, "cm"),
+        plot.title = element_text(face = "bold", size = 10), plot.subtitle = element_text(colour = "grey30"))
+
+pm <- (pa | pb) + plot_annotation(
+  caption = paste("NYC Taxi and Limousine Commission taxi zones; Newark Airport not shown. Panel B: request-weighted mean minutes of",
+                  "empty travel per matched request\nin the matching model (travel weight 1/10, 2021 travel times). Across zones, exposure falls as requests rise",
+                  "(correlation with log requests -0.72)."),
+  theme = theme(plot.caption = element_text(hjust = 0, size = 7.5, colour = "grey30")))
+ggsave("output/figures/fig3_maps.pdf", pm, width = 11, height = 6.2, bg = "white")
+ggsave("output/figures/fig3_maps.png", pm, width = 11, height = 6.2, dpi = 200, bg = "white")
+cat("figure 3 written\n")

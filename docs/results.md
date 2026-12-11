@@ -2,6 +2,12 @@
 
 Results of the pre-specified tests in [`research_design.md`](research_design.md) (frozen on 20 November 2026, with Amendments 1 and 2). Each section is dated. Tables are in `output/tables/`, figures in `output/figures/`.
 
+## Where the tests look (added 11 December 2026)
+
+![Study zones for test 2 and exposure for test 3](../output/figures/fig3_maps.png)
+
+Panel A shows the zones test 2 compares: the 38 congestion-zone zones in Manhattan south of 60th Street against 207 zones elsewhere in the city, with the 12 buffer zones between 60th and 96th Streets, the two airports and three island zones kept out of the comparison. Panel B shows the exposure measure of test 3, the minutes of empty travel per matched request in September to November 2021. Most zones are below one minute, because most requests are served by vehicles freed in the same zone, which the design counts as costless. The highest values are in parks, cemeteries and other quiet zones, such as Green-Wood Cemetery (5.6 minutes), Broad Channel (5.2) and Great Kills Park (5.0), where few trips end and requests are served by vehicles from neighbouring zones. Across zones, exposure falls as the number of requests rises (correlation with the log of requests -0.72), so test 3 compares quiet zones with busy ones as much as distant zones with central ones.
+
 ## Test 2: the congestion fee and market efficiency (run 7 December 2026)
 
 **Main result.** After the fee started, the share of requests that the matching model leaves unmatched rose in the congestion zone relative to the rest of the city, against the prediction of a fall. The difference-in-differences estimate is +0.41 percentage points (zone-clustered standard error 0.14; t-distribution p = 0.005; wild cluster restricted bootstrap p = 0.007, 9,999 draws). Before the fee the unmatched share in the congestion zone averaged 13.8%, so the rise is about 3% of its level. The sample has 38 congestion-zone zones and 207 comparison zones over 104 weeks (25,449 zone-weeks). The test is two-sided, so it rejects no effect, and it still does after the Holm adjustment across the two main tests (adjusted p = 0.014).

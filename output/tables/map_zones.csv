@@ -1,0 +1,264 @@
+zone_id,borough,zone_name,group_amended,exposure_min,requests_sepnov2021,in_test3
+1,EWR,Newark Airport,airport,,279,0
+2,Queens,Jamaica Bay,comparison,0.0000,129,1
+3,Bronx,Allerton/Pelham Gardens,comparison,0.9384,90396,1
+4,Manhattan,Alphabet City,crz,0.6337,164388,1
+5,Staten Island,Arden Heights,comparison,2.5521,12155,1
+6,Staten Island,Arrochar/Fort Wadsworth,comparison,1.3204,22863,1
+7,Queens,Astoria,comparison,0.2978,456601,1
+8,Queens,Astoria Park,comparison,4.3453,1536,1
+9,Queens,Auburndale,comparison,1.4914,37647,1
+10,Queens,Baisley Park,comparison,2.4933,147684,1
+11,Brooklyn,Bath Beach,comparison,0.6904,48208,1
+12,Manhattan,Battery Park,crz,2.5010,6026,1
+13,Manhattan,Battery Park City,crz,0.8147,226178,1
+14,Brooklyn,Bay Ridge,comparison,0.3638,241028,1
+15,Queens,Bay Terrace/Fort Totten,comparison,1.3636,27867,1
+16,Queens,Bayside,comparison,0.9188,82367,1
+17,Brooklyn,Bedford,comparison,0.3064,394528,1
+18,Bronx,Bedford Park,comparison,0.5779,200571,1
+19,Queens,Bellerose,comparison,1.6790,28673,1
+20,Bronx,Belmont,comparison,0.6618,130179,1
+21,Brooklyn,Bensonhurst East,comparison,0.7175,113154,1
+22,Brooklyn,Bensonhurst West,comparison,0.4953,150418,1
+23,Staten Island,Bloomfield/Emerson Hill,comparison,0.4878,65846,1
+24,Manhattan,Bloomingdale,comparison,1.2126,67274,1
+25,Brooklyn,Boerum Hill,comparison,0.4129,254068,1
+26,Brooklyn,Borough Park,comparison,0.3181,209341,1
+27,Queens,Breezy Point/Fort Tilden/Riis Beach,comparison,0.0000,2950,1
+28,Queens,Briarwood/Jamaica Hills,comparison,1.4638,104043,1
+29,Brooklyn,Brighton Beach,comparison,0.8403,86033,1
+30,Queens,Broad Channel,comparison,5.2211,1992,1
+31,Bronx,Bronx Park,comparison,2.4545,20924,1
+32,Bronx,Bronxdale,comparison,0.9146,108872,1
+33,Brooklyn,Brooklyn Heights,comparison,0.3954,223085,1
+34,Brooklyn,Brooklyn Navy Yard,comparison,2.5602,39473,1
+35,Brooklyn,Brownsville,comparison,0.4585,290055,1
+36,Brooklyn,Bushwick North,comparison,0.4847,370952,1
+37,Brooklyn,Bushwick South,comparison,0.2663,528796,1
+38,Queens,Cambria Heights,comparison,1.0809,41717,1
+39,Brooklyn,Canarsie,comparison,0.0594,345771,1
+40,Brooklyn,Carroll Gardens,comparison,1.0843,121269,1
+41,Manhattan,Central Harlem,comparison,0.5327,299484,1
+42,Manhattan,Central Harlem North,comparison,0.2909,413630,1
+43,Manhattan,Central Park,buffer,0.4839,82367,1
+44,Staten Island,Charleston/Tottenville,comparison,0.9288,17002,1
+45,Manhattan,Chinatown,crz,1.0103,111952,1
+46,Bronx,City Island,comparison,0.9796,7762,1
+47,Bronx,Claremont/Bathgate,comparison,0.5723,151515,1
+48,Manhattan,Clinton East,crz,1.0766,487280,1
+49,Brooklyn,Clinton Hill,comparison,0.5452,282330,1
+50,Manhattan,Clinton West,crz,1.4293,298440,1
+51,Bronx,Co-Op City,comparison,0.5565,151009,1
+52,Brooklyn,Cobble Hill,comparison,1.1441,70065,1
+53,Queens,College Point,comparison,0.5450,60456,1
+54,Brooklyn,Columbia Street,comparison,1.8861,25170,1
+55,Brooklyn,Coney Island,comparison,0.3898,111457,1
+56,Queens,Corona,comparison,1.3372,133708,1
+57,Queens,Corona,comparison,3.1698,10126,1
+58,Bronx,Country Club,comparison,2.2637,13301,1
+59,Bronx,Crotona Park,comparison,3.5917,5700,1
+60,Bronx,Crotona Park East,comparison,1.1171,105524,1
+61,Brooklyn,Crown Heights North,comparison,0.0881,642161,1
+62,Brooklyn,Crown Heights South,comparison,0.6157,162780,1
+63,Brooklyn,Cypress Hills,comparison,0.5971,148986,1
+64,Queens,Douglaston,comparison,0.8359,22845,1
+65,Brooklyn,Downtown Brooklyn/MetroTech,comparison,0.6151,200229,1
+66,Brooklyn,DUMBO/Vinegar Hill,comparison,0.7321,166492,1
+67,Brooklyn,Dyker Heights,comparison,0.9612,71908,1
+68,Manhattan,East Chelsea,crz,0.6670,534987,1
+69,Bronx,East Concourse/Concourse Village,comparison,0.3998,220688,1
+70,Queens,East Elmhurst,comparison,1.9151,92799,1
+71,Brooklyn,East Flatbush/Farragut,comparison,0.4777,203979,1
+72,Brooklyn,East Flatbush/Remsen Village,comparison,0.2883,247496,1
+73,Queens,East Flushing,comparison,1.6459,44171,1
+74,Manhattan,East Harlem North,comparison,0.6569,333707,1
+75,Manhattan,East Harlem South,comparison,0.4811,286475,1
+76,Brooklyn,East New York,comparison,0.1928,500332,1
+77,Brooklyn,East New York/Pennsylvania Avenue,comparison,0.5344,143527,1
+78,Bronx,East Tremont,comparison,0.6143,186719,1
+79,Manhattan,East Village,crz,0.7112,716285,1
+80,Brooklyn,East Williamsburg,comparison,0.6566,391452,1
+81,Bronx,Eastchester,comparison,0.8372,107999,1
+82,Queens,Elmhurst,comparison,0.3723,318176,1
+83,Queens,Elmhurst/Maspeth,comparison,0.9617,92557,1
+84,Staten Island,Eltingville/Annadale/Prince's Bay,comparison,2.1604,18776,1
+85,Brooklyn,Erasmus,comparison,0.5644,145366,1
+86,Queens,Far Rockaway,comparison,0.4779,62763,1
+87,Manhattan,Financial District North,crz,0.7189,301835,1
+88,Manhattan,Financial District South,crz,0.9900,110520,1
+89,Brooklyn,Flatbush/Ditmas Park,comparison,0.2407,375377,1
+90,Manhattan,Flatiron,crz,1.2131,341106,1
+91,Brooklyn,Flatlands,comparison,0.4565,233617,1
+92,Queens,Flushing,comparison,0.4877,206230,1
+93,Queens,Flushing Meadows-Corona Park,comparison,2.9875,43277,1
+94,Bronx,Fordham South,comparison,0.8302,93362,1
+95,Queens,Forest Hills,comparison,0.1783,282763,1
+96,Queens,Forest Park/Highland Park,comparison,3.4925,6358,1
+97,Brooklyn,Fort Greene,comparison,0.7020,290612,1
+98,Queens,Fresh Meadows,comparison,1.1633,40003,1
+99,Staten Island,Freshkills Park,comparison,4.1107,1362,1
+100,Manhattan,Garment District,crz,0.7269,255129,1
+101,Queens,Glen Oaks,comparison,1.1164,26542,1
+102,Queens,Glendale,comparison,0.6214,108604,1
+103,Manhattan,Governor's Island/Ellis Island/Liberty Island,excluded_island,,0,0
+104,Manhattan,Governor's Island/Ellis Island/Liberty Island,excluded_island,,0,0
+105,Manhattan,Governor's Island/Ellis Island/Liberty Island,excluded_island,,8,0
+106,Brooklyn,Gowanus,comparison,1.2783,96330,1
+107,Manhattan,Gramercy,crz,0.6732,384291,1
+108,Brooklyn,Gravesend,comparison,1.2835,64630,1
+109,Staten Island,Great Kills,comparison,1.0033,27911,1
+110,Staten Island,Great Kills Park,comparison,5.0391,52,1
+111,Brooklyn,Green-Wood Cemetery,comparison,5.5967,2167,1
+112,Brooklyn,Greenpoint,comparison,0.3894,398729,1
+113,Manhattan,Greenwich Village North,crz,0.5969,316117,1
+114,Manhattan,Greenwich Village South,crz,0.3842,323471,1
+115,Staten Island,Grymes Hill/Clifton,comparison,1.2749,35373,1
+116,Manhattan,Hamilton Heights,comparison,0.7238,204891,1
+117,Queens,Hammels/Arverne,comparison,1.3166,61115,1
+118,Staten Island,Heartland Village/Todt Hill,comparison,0.0000,47591,1
+119,Bronx,Highbridge,comparison,0.6437,146567,1
+120,Manhattan,Highbridge Park,comparison,3.7277,3811,1
+121,Queens,Hillcrest/Pomonok,comparison,0.9058,102035,1
+122,Queens,Hollis,comparison,1.0794,48643,1
+123,Brooklyn,Homecrest,comparison,0.5652,127348,1
+124,Queens,Howard Beach,comparison,0.8120,59808,1
+125,Manhattan,Hudson Sq,crz,0.9974,162894,1
+126,Bronx,Hunts Point,comparison,0.4818,135313,1
+127,Manhattan,Inwood,comparison,0.5600,151608,1
+128,Manhattan,Inwood Hill Park,comparison,2.3617,10507,1
+129,Queens,Jackson Heights,comparison,0.1645,350786,1
+130,Queens,Jamaica,comparison,0.6046,292563,1
+131,Queens,Jamaica Estates,comparison,0.8131,68946,1
+132,Queens,JFK Airport,airport,,548962,0
+133,Brooklyn,Kensington,comparison,1.1789,88836,1
+134,Queens,Kew Gardens,comparison,0.7905,92834,1
+135,Queens,Kew Gardens Hills,comparison,0.7947,76169,1
+136,Bronx,Kingsbridge Heights,comparison,0.7728,111327,1
+137,Manhattan,Kips Bay,crz,0.6060,272021,1
+138,Queens,LaGuardia Airport,airport,,653444,0
+139,Queens,Laurelton,comparison,0.7318,69177,1
+140,Manhattan,Lenox Hill East,buffer,0.3599,269822,1
+141,Manhattan,Lenox Hill West,buffer,1.0677,316795,1
+142,Manhattan,Lincoln Square East,buffer,0.8024,324903,1
+143,Manhattan,Lincoln Square West,buffer,1.4281,250241,1
+144,Manhattan,Little Italy/NoLiTa,crz,0.3522,365796,1
+145,Queens,Long Island City/Hunters Point,comparison,0.2541,358172,1
+146,Queens,Long Island City/Queens Plaza,comparison,0.7462,122467,1
+147,Bronx,Longwood,comparison,0.9284,97721,1
+148,Manhattan,Lower East Side,crz,0.4782,516945,1
+149,Brooklyn,Madison,comparison,0.8091,101576,1
+150,Brooklyn,Manhattan Beach,comparison,1.2248,46128,1
+151,Manhattan,Manhattan Valley,comparison,1.0565,140638,1
+152,Manhattan,Manhattanville,comparison,0.6867,97733,1
+153,Manhattan,Marble Hill,comparison,1.8564,42575,1
+154,Brooklyn,Marine Park/Floyd Bennett Field,comparison,2.3302,5198,1
+155,Brooklyn,Marine Park/Mill Basin,comparison,0.4461,133409,1
+156,Staten Island,Mariners Harbor,comparison,1.4787,55684,1
+157,Queens,Maspeth,comparison,0.8572,126861,1
+158,Manhattan,Meatpacking/West Village West,crz,0.8268,324221,1
+159,Bronx,Melrose South,comparison,0.5319,185901,1
+160,Queens,Middle Village,comparison,0.7190,94386,1
+161,Manhattan,Midtown Center,crz,0.7883,488883,1
+162,Manhattan,Midtown East,crz,0.9187,383221,1
+163,Manhattan,Midtown North,crz,0.8323,385131,1
+164,Manhattan,Midtown South,crz,0.8598,472886,1
+165,Brooklyn,Midwood,comparison,0.6422,135167,1
+166,Manhattan,Morningside Heights,comparison,0.6883,200494,1
+167,Bronx,Morrisania/Melrose,comparison,0.8610,166092,1
+168,Bronx,Mott Haven/Port Morris,comparison,0.2885,256670,1
+169,Bronx,Mount Hope,comparison,0.4786,209775,1
+170,Manhattan,Murray Hill,crz,0.5768,446054,1
+171,Queens,Murray Hill-Queens,comparison,1.0815,81394,1
+172,Staten Island,New Dorp/Midland Beach,comparison,1.2056,25292,1
+173,Queens,North Corona,comparison,0.9379,102826,1
+174,Bronx,Norwood,comparison,0.4971,173656,1
+175,Queens,Oakland Gardens,comparison,1.5299,28414,1
+176,Staten Island,Oakwood,comparison,1.9673,15007,1
+177,Brooklyn,Ocean Hill,comparison,0.4114,209804,1
+178,Brooklyn,Ocean Parkway South,comparison,1.2003,46300,1
+179,Queens,Old Astoria,comparison,0.4721,154795,1
+180,Queens,Ozone Park,comparison,1.1592,72284,1
+181,Brooklyn,Park Slope,comparison,0.2587,428268,1
+182,Bronx,Parkchester,comparison,1.0551,113378,1
+183,Bronx,Pelham Bay,comparison,1.3462,54686,1
+184,Bronx,Pelham Bay Park,comparison,2.7843,7496,1
+185,Bronx,Pelham Parkway,comparison,0.6748,138837,1
+186,Manhattan,Penn Station/Madison Sq West,crz,0.3672,342279,1
+187,Staten Island,Port Richmond,comparison,1.1642,28927,1
+188,Brooklyn,Prospect-Lefferts Gardens,comparison,0.3569,357830,1
+189,Brooklyn,Prospect Heights,comparison,0.8055,161214,1
+190,Brooklyn,Prospect Park,comparison,1.0487,29912,1
+191,Queens,Queens Village,comparison,0.8140,103767,1
+192,Queens,Queensboro Hill,comparison,1.6224,53454,1
+193,Queens,Queensbridge/Ravenswood,comparison,1.0229,59825,1
+194,Manhattan,Randalls Island,comparison,0.8983,8152,1
+195,Brooklyn,Red Hook,comparison,0.6925,89152,1
+196,Queens,Rego Park,comparison,1.0545,112489,1
+197,Queens,Richmond Hill,comparison,0.4450,190813,1
+198,Queens,Ridgewood,comparison,0.2898,273437,1
+199,Bronx,Rikers Island,comparison,,21,0
+200,Bronx,Riverdale/North Riverdale/Fieldston,comparison,0.5899,75353,1
+201,Queens,Rockaway Park,comparison,1.2904,24460,1
+202,Manhattan,Roosevelt Island,buffer,0.6545,29583,1
+203,Queens,Rosedale,comparison,0.4756,58205,1
+204,Staten Island,Rossville/Woodrow,comparison,2.6296,10989,1
+205,Queens,Saint Albans,comparison,0.4178,173167,1
+206,Staten Island,Saint George/New Brighton,comparison,0.4466,85094,1
+207,Queens,Saint Michaels Cemetery/Woodside,comparison,4.5109,10645,1
+208,Bronx,Schuylerville/Edgewater Park,comparison,0.4408,139204,1
+209,Manhattan,Seaport,crz,0.8033,103006,1
+210,Brooklyn,Sheepshead Bay,comparison,0.6993,138383,1
+211,Manhattan,SoHo,crz,0.3989,314406,1
+212,Bronx,Soundview/Bruckner,comparison,0.6775,114810,1
+213,Bronx,Soundview/Castle Hill,comparison,0.3697,226556,1
+214,Staten Island,South Beach/Dongan Hills,comparison,1.0154,33562,1
+215,Queens,South Jamaica,comparison,1.5222,142459,1
+216,Queens,South Ozone Park,comparison,0.2893,250687,1
+217,Brooklyn,South Williamsburg,comparison,0.9218,62291,1
+218,Queens,Springfield Gardens North,comparison,0.6719,89252,1
+219,Queens,Springfield Gardens South,comparison,2.2721,73141,1
+220,Bronx,Spuyten Duyvil/Kingsbridge,comparison,0.6625,144004,1
+221,Staten Island,Stapleton,comparison,1.1907,58165,1
+222,Brooklyn,Starrett City,comparison,1.0482,55617,1
+223,Queens,Steinway,comparison,0.3168,224371,1
+224,Manhattan,Stuy Town/Peter Cooper Village,crz,1.1690,101336,1
+225,Brooklyn,Stuyvesant Heights,comparison,0.1973,393619,1
+226,Queens,Sunnyside,comparison,0.3691,275875,1
+227,Brooklyn,Sunset Park East,comparison,0.9462,102607,1
+228,Brooklyn,Sunset Park West,comparison,0.4099,218816,1
+229,Manhattan,Sutton Place/Turtle Bay North,crz,1.2031,298944,1
+230,Manhattan,Times Sq/Theatre District,crz,0.5803,531511,1
+231,Manhattan,TriBeCa/Civic Center,crz,0.6488,549929,1
+232,Manhattan,Two Bridges/Seward Park,crz,0.6248,226209,1
+233,Manhattan,UN/Turtle Bay South,crz,1.0805,279971,1
+234,Manhattan,Union Sq,crz,0.8063,515012,1
+235,Bronx,University Heights/Morris Heights,comparison,0.3615,188951,1
+236,Manhattan,Upper East Side North,buffer,0.2889,360960,1
+237,Manhattan,Upper East Side South,buffer,0.5535,409479,1
+238,Manhattan,Upper West Side North,buffer,0.6983,254466,1
+239,Manhattan,Upper West Side South,buffer,0.7578,303912,1
+240,Bronx,Van Cortlandt Park,comparison,1.8294,21190,1
+241,Bronx,Van Cortlandt Village,comparison,0.7243,162270,1
+242,Bronx,Van Nest/Morris Park,comparison,0.6697,174920,1
+243,Manhattan,Washington Heights North,comparison,0.4073,235489,1
+244,Manhattan,Washington Heights South,comparison,0.2725,331926,1
+245,Staten Island,West Brighton,comparison,1.7321,33214,1
+246,Manhattan,West Chelsea/Hudson Yards,crz,0.6194,490284,1
+247,Bronx,West Concourse,comparison,0.7091,202133,1
+248,Bronx,West Farms/Bronx River,comparison,0.8131,113493,1
+249,Manhattan,West Village,crz,0.8159,491169,1
+250,Bronx,Westchester Village/Unionport,comparison,0.7452,113751,1
+251,Staten Island,Westerleigh,comparison,1.6316,32800,1
+252,Queens,Whitestone,comparison,1.0239,54437,1
+253,Queens,Willets Point,comparison,4.4548,4603,1
+254,Bronx,Williamsbridge/Olinville,comparison,0.5893,192011,1
+255,Brooklyn,Williamsburg (North Side),comparison,0.6474,464293,1
+256,Brooklyn,Williamsburg (South Side),comparison,0.4234,402911,1
+257,Brooklyn,Windsor Terrace,comparison,0.8589,68526,1
+258,Queens,Woodhaven,comparison,0.6199,146510,1
+259,Bronx,Woodlawn/Wakefield,comparison,0.3064,106794,1
+260,Queens,Woodside,comparison,0.5722,196414,1
+261,Manhattan,World Trade Center,crz,0.5922,169405,1
+262,Manhattan,Yorkville East,buffer,1.4022,185450,1
+263,Manhattan,Yorkville West,buffer,0.8566,252716,1
