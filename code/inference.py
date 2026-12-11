@@ -115,3 +115,79 @@ def check_against_dummies(y, X, zone, week, cluster):
     V = G / (G - 1) * (n - 1) / (n - K) * inv @ S @ inv
     p = X.shape[1]
     return b[-p:], np.sqrt(np.diag(V)[-p:])
+
+
+# ---------------------------------------------------------------------------------------------
+# Weighted regressions with many pair fixed effects (test 1)
+#
+# y = pair FE + week FE + b x + e, weighted least squares with weights w (trips), errors
+# clustered by a variable within which every pair is nested (the pickup zone). The fixed effects
+# are removed by alternating weighted demeaning. For the wild cluster restricted bootstrap, the
+# restricted residuals e_r sum to zero within each pair, so a bootstrap residual e_r * v_g
+# (v_g constant within a cluster, and each pair inside one cluster) is still orthogonal to the
+# pair effects; only its projection on the week effects has to be removed, and that needs only
+# cluster-by-week sums. This gives exact bootstrap draws at the cost of a G x G matrix product.
+# ---------------------------------------------------------------------------------------------
+
+def wdemean(v, a, b, w, tol=1e-12, maxit=5000):
+    """Residual of v after weighted projection on dummies of a and b (alternating projections)."""
+    na, nb = a.max() + 1, b.max() + 1
+    wa = np.bincount(a, weights=w, minlength=na)
+    wb = np.bincount(b, weights=w, minlength=nb)
+    r = v.astype(float).copy()
+    for _ in range(maxit):
+        r -= (np.bincount(a, weights=w * r, minlength=na) / wa)[a]
+        mb = np.bincount(b, weights=w * r, minlength=nb) / wb
+        r -= mb[b]
+        if np.max(np.abs(mb)) < tol * (1 + np.max(np.abs(v))):
+            ma = np.bincount(a, weights=w * r, minlength=na) / wa
+            if np.max(np.abs(ma)) < tol * (1 + np.max(np.abs(v))):
+                return r
+    raise RuntimeError("alternating projections did not converge")
+
+
+def fe_pairs(y, x, w, pair, week, cluster, B=9999, seed=20261117, boot=True):
+    p, t, g = _codes(pair), _codes(week), _codes(cluster)
+    # every pair must lie in one cluster
+    first = np.full(p.max() + 1, -1)
+    first[p] = g
+    assert (first[p] == g).all(), "pairs are not nested in clusters"
+    w = np.asarray(w, float)
+    yt = wdemean(np.asarray(y, float), p, t, w)
+    xt = wdemean(np.asarray(x, float), p, t, w)
+    G, T, n = g.max() + 1, t.max() + 1, len(y)
+    xx = np.sum(w * xt * xt)
+    beta = np.sum(w * xt * yt) / xx
+    u = yt - xt * beta
+    s = np.bincount(g, weights=w * xt * u, minlength=G)
+    K = (p.max() + 1) + (T - 1) + 1
+    kappa = G / (G - 1) * (n - 1) / (n - K)
+    se = np.sqrt(kappa * np.sum(s ** 2)) / xx
+    tstat = beta / se
+    row = {"coef": beta, "se_cluster": se, "t": tstat, "p_t": 2 * stats.t.sf(abs(tstat), G - 1),
+           "n": n, "clusters": G, "pairs": int(p.max() + 1), "weeks": int(T)}
+    if not boot:
+        return row
+    er = yt                                                # restricted residuals (b = 0)
+    a = np.bincount(g, weights=w * xt * er, minlength=G)
+    gt = g * T + t
+    A = np.bincount(gt, weights=w * er, minlength=G * T).reshape(G, T).T      # T x G
+    Q = np.bincount(gt, weights=w * xt, minlength=G * T).reshape(G, T)        # G x T
+    Cp = sparse.csr_matrix((w, (p, t)), shape=(p.max() + 1, T))
+    wp = np.asarray(Cp.sum(axis=1)).ravel()
+    H = np.diag(np.asarray(Cp.sum(axis=0)).ravel()) - (Cp.T @ sparse.diags(1 / wp) @ Cp).toarray()
+    R = np.diag(a) - Q @ (np.linalg.pinv(H) @ A)
+    c = np.bincount(g, weights=w * xt * xt, minlength=G)
+    rng = np.random.default_rng(seed)
+    exceed, done = 0, 0
+    while done < B:
+        b = min(2000, B - done)
+        W = WEBB[rng.integers(0, 6, size=(G, b))]
+        S1 = R @ W
+        bb = S1.sum(axis=0) / xx
+        sc = S1 - c[:, None] * bb
+        se_b = np.sqrt(kappa * (sc ** 2).sum(axis=0)) / xx
+        exceed += int((np.abs(bb / se_b) >= abs(tstat)).sum())
+        done += b
+    row.update({"p_wcr_boot": exceed / B, "boot_draws": B})
+    return row

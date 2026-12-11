@@ -19,6 +19,8 @@ New York City's Uber and Lyft trips face two cost shocks that reach them through
 | `code/08_test2.py` | Test 2: main estimate, monthly event study, placebo, robustness and secondary outcomes ([`docs/results.md`](docs/results.md)) |
 | `code/09_test3.py` | Test 3 (Amendment 3): main and frozen regressions, permutation placebo, robustness, secondary outcomes, and the Holm adjustment across tests 2 and 3 |
 | `code/10_map_tables.py` | Zone table for the maps: test 2 group, test 3 exposure and requests by taxi zone |
+| `code/11_pair_week_fares.py` | Zone-pair by week fares, driver pay and rider totals by company, 2024 and 2025 (for test 1) |
+| `code/12_test1.py` | Test 1: who pays the congestion fee, by company, with weighted zone-pair and week effects |
 | `code/figures.R` | Figures in `output/figures/` from the tables in `output/tables/` |
 | `code/03_build_workbook.py` | Builds [`data/project_data_workbook.xlsx`](data/project_data_workbook.xlsx): one sheet per dataset, recalculated in Excel |
 
