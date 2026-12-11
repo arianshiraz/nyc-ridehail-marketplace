@@ -27,3 +27,31 @@ p <- ggplot(ev, aes(x = date, y = 100 * coef)) +
 ggsave("output/figures/fig1_test2_eventstudy.pdf", p, width = 7, height = 4)
 ggsave("output/figures/fig1_test2_eventstudy.png", p, width = 7, height = 4, dpi = 200)
 cat("figures written\n")
+
+# Test 3: permutation distribution of g1 (exposure shuffled across zones) against the estimate
+# and its zone-clustered 95% interval
+suppressPackageStartupMessages(library(ggdist))
+perm <- read.csv("output/tables/test3_permutation_draws.csv")
+m3 <- read.csv("output/tables/test3_main.csv")
+m3 <- m3[m3$label == "main (Amendment 3)" & m3$term == "X_x_f", ]
+scale <- 1e4  # coefficients shown per 10,000
+est <- data.frame(y = "Estimate and\n95% interval",
+                  x = scale * m3$coef, lo = scale * (m3$coef - 1.96 * m3$se_cluster),
+                  hi = scale * (m3$coef + 1.96 * m3$se_cluster))
+p3 <- ggplot() +
+  stat_dots(data = perm, aes(x = scale * g1_permuted, y = "Exposure shuffled\nacross zones\n(1,000 draws)"),
+            fill = okabe[3], colour = okabe[3], quantiles = 100) +
+  geom_pointrange(data = est, aes(x = x, xmin = lo, xmax = hi, y = y), colour = okabe[6], linewidth = 0.7) +
+  geom_vline(xintercept = scale * m3$coef, colour = okabe[6], linetype = "dashed", linewidth = 0.4) +
+  geom_vline(xintercept = 0, colour = "grey50", linewidth = 0.4) +
+  labs(x = "Coefficient on exposure x fuel (unmatched share, x 10,000)", y = NULL,
+       title = "Fuel prices and unmatched requests in zones that rely on empty driving",
+       caption = paste0("Test 3, January 2022 to December 2024, 256 zones. The estimate (dashed line) exceeds 99.6%\n",
+                        "of the permutation draws, but its zone-clustered interval covers zero (bootstrap p = ",
+                        sprintf("%.2f", m3$p_wcr_boot), ").")) +
+  theme_classic(base_size = 10) +
+  theme(plot.title = element_text(size = 10.5, face = "bold"), plot.caption = element_text(hjust = 0, colour = "grey30"),
+        plot.title.position = "plot", plot.caption.position = "plot")
+ggsave("output/figures/fig2_test3_permutation.pdf", p3, width = 7, height = 3.6)
+ggsave("output/figures/fig2_test3_permutation.png", p3, width = 7, height = 3.6, dpi = 200)
+cat("figure 2 written\n")

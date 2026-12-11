@@ -4,7 +4,7 @@ Results of the pre-specified tests in [`research_design.md`](research_design.md)
 
 ## Test 2: the congestion fee and market efficiency (run 7 December 2026)
 
-**Main result.** After the fee started, the share of requests that the matching model leaves unmatched rose in the congestion zone relative to the rest of the city, against the prediction of a fall. The difference-in-differences estimate is +0.41 percentage points (zone-clustered standard error 0.14; t-distribution p = 0.005; wild cluster restricted bootstrap p = 0.007, 9,999 draws). Before the fee the unmatched share in the congestion zone averaged 13.8%, so the rise is about 3% of its level. The sample has 38 congestion-zone zones and 207 comparison zones over 104 weeks (25,449 zone-weeks). The test is two-sided, so it rejects no effect; the Holm adjustment across tests 2 and 3 waits for test 3.
+**Main result.** After the fee started, the share of requests that the matching model leaves unmatched rose in the congestion zone relative to the rest of the city, against the prediction of a fall. The difference-in-differences estimate is +0.41 percentage points (zone-clustered standard error 0.14; t-distribution p = 0.005; wild cluster restricted bootstrap p = 0.007, 9,999 draws). Before the fee the unmatched share in the congestion zone averaged 13.8%, so the rise is about 3% of its level. The sample has 38 congestion-zone zones and 207 comparison zones over 104 weeks (25,449 zone-weeks). The test is two-sided, so it rejects no effect, and it still does after the Holm adjustment across the two main tests (adjusted p = 0.014).
 
 ![Event study of the unmatched share](../output/figures/fig1_test2_eventstudy.png)
 
@@ -40,3 +40,39 @@ The observed wait, measured from the trip records rather than the model, fell by
 **Zones reported separately.** The 12 buffer zones (Manhattan between 60th and 96th Streets) show -0.51 points against the comparison zones (standard error 0.23; bootstrap p = 0.04). The 3 airport zones show +0.20 points (standard error 0.35); with three treated clusters this estimate is not informative.
 
 **Limits.** The matching model holds travel times fixed in the main version and gives matches within a zone no cost, so its unmatched share measures the balance of requests and freed vehicles across zones, not service quality as riders experience it. The model's unmatched share rose while the observed wait fell. The estimates compare zones inside and outside the congestion zone; they do not identify the effect of the fee alone, because the car toll started on the same day and changed traffic in the same zones.
+
+## Test 3: fuel costs and market efficiency (run 7 December 2026)
+
+Test 3 follows Amendment 3: the December 2022 pay increase the frozen design relied on never took effect (correction note in the design, section 9), so the main regression has no break and the frozen version is reported alongside.
+
+**Main result.** The estimate has the predicted sign but is not distinguishable from zero. The coefficient on exposure times fuel is +0.000122 (zone-clustered standard error 0.000102; t-distribution p = 0.23; wild cluster restricted bootstrap p = 0.30). Exposure is the empty travel per matched request in September to November 2021, which averages 1.01 minutes across zones with a standard deviation of 0.89 minutes; fuel is 100 times the log of the weekly price, which rose from $2.91 to $4.98 a gallon within the sample (54 log points). At the point estimate, that rise would add 0.66 percentage points to the unmatched share of a zone one standard deviation more exposed than average, against a mean unmatched share of 13.0%; the 95% interval runs from -0.42 to +1.74 points. The sample has 256 zones (all but the three airports) over 156 weeks (39,936 zone-weeks).
+
+**Holm adjustment across the two main tests.**
+
+| Test | Estimate | Bootstrap p | Holm-adjusted p |
+|---|---|---|---|
+| Test 2: congestion zone x after the fee | +0.41 points | 0.007 | 0.014 |
+| Test 3: exposure x fuel (Amendment 3) | +0.000122 | 0.30 | 0.30 |
+
+**Permutation placebo.** Shuffling exposure across zones 1,000 times gives coefficients between -0.000062 and +0.000085 (2.5th to 97.5th percentiles); 4 of the 1,000 draws are as large in absolute value as the estimate (permutation p = 0.004). The two p-values answer different questions. The permutation test asks whether exposure matters at all, treating zones as exchangeable; the clustered errors and the bootstrap also allow each zone's unmatched share to drift over time in its own way. The most exposed zones are parks, cemeteries and other places with few trips of their own (Green-Wood Cemetery 5.6 minutes, Broad Channel 5.2, Great Kills Park 5.0), and zones in Staten Island (mean 1.67 minutes) and Queens (1.22) are more exposed than those in Manhattan (0.86), Brooklyn (0.78) and the Bronx (0.91). If such zones' unmatched shares moved differently from the rest over 2022 to 2024 for reasons that happen to track the fuel price, the permutation test would count that as a fuel effect. The bootstrap is the pre-specified inference for the main test.
+
+![Permutation distribution and estimate](../output/figures/fig2_test3_permutation.png)
+
+**Frozen specification.** With the break at the week of 19 December 2022, the coefficient on exposure times fuel is +0.000092 (bootstrap p = 0.59) and the break term is -0.000011 (bootstrap p = 0.47). As no pay change took place at that date, the break term has no pay interpretation.
+
+**Robustness.**
+
+| Version | Coefficient | Standard error | Bootstrap p |
+|---|---|---|---|
+| Main | +0.000122 | 0.000102 | 0.30 |
+| With the March 2022 pay break (secondary) | +0.000114 | 0.000088 | 0.23 |
+| NYSERDA fuel series | +0.000123 | 0.000108 | 0.34 |
+| Travel weight 1/5 | +0.000006 | 0.000011 | 0.78 |
+| Travel weight 1/20 | +0.000122 | 0.000091 | 0.25 |
+| 20-trip rule within zones (Amendment 2 alternative) | +0.000118 | 0.000115 | 0.44 |
+
+The March 2022 break term is +0.000008 (bootstrap p = 0.75). With a travel weight of 1/5 the model matches across zones only within 5 minutes, so exposure averages 0.007 minutes and carries almost no variation; that version cannot test the question.
+
+**Secondary outcomes.** None is distinguishable from zero: idle share -0.000042 (bootstrap p = 0.44), empty travel +0.00032 minutes (p = 0.56), observed median wait +0.0018 minutes (p = 0.14), value of an extra request +0.000060 (p = 0.30).
+
+**Limits.** Exposure comes from the matching model, which gives matches within a zone no travel cost, so it measures how much a zone relies on vehicles freed in neighbouring zones rather than total empty driving. Week effects absorb the fuel price itself, so the test speaks only to differences between zones; a citywide effect of fuel prices on matching is not identified here.

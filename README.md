@@ -17,6 +17,7 @@ New York City's Uber and Lyft trips face two cost shocks that reach them through
 | `code/07_zone_week.py` | Aggregates the matching results to the zone-week outcomes of section 4 (unmatched share, idle share, empty travel, values of a request and a vehicle) and computes the observed median wait from the trip records |
 | `code/inference.py` | Two-way fixed-effects regressions with zone-clustered errors and the wild cluster restricted bootstrap (checked against a brute-force bootstrap) |
 | `code/08_test2.py` | Test 2: main estimate, monthly event study, placebo, robustness and secondary outcomes ([`docs/results.md`](docs/results.md)) |
+| `code/09_test3.py` | Test 3 (Amendment 3): main and frozen regressions, permutation placebo, robustness, secondary outcomes, and the Holm adjustment across tests 2 and 3 |
 | `code/figures.R` | Figures in `output/figures/` from the tables in `output/tables/` |
 | `code/03_build_workbook.py` | Builds [`data/project_data_workbook.xlsx`](data/project_data_workbook.xlsx): one sheet per dataset, recalculated in Excel |
 

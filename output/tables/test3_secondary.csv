@@ -1,0 +1,5 @@
+term,coef,se_cluster,t,p_t,n,clusters,p_wcr_boot,boot_draws,label,outcome,form,zones,weeks,outcome_mean,x_raw_mean_min,x_raw_sd_min
+X_x_f,-4.16241e-05,4.96742e-05,-0.837944,0.402847,39935,256,0.438444,9999,secondary outcome,idle_share,main,256,156,0.122936,1.00642,0.890031
+X_x_f,0.000319361,0.000507054,0.629836,0.529366,39834,256,0.564056,9999,secondary outcome,empty_travel,main,256,156,0.937515,1.00642,0.890031
+X_x_f,0.00180058,0.00109313,1.64717,0.100754,39936,256,0.137114,9999,secondary outcome,observed_wait_min,main,256,156,4.35854,1.00642,0.890031
+X_x_f,5.95608e-05,5.19859e-05,1.14571,0.252989,39936,256,0.29813,9999,secondary outcome,value_request,main,256,156,0.610355,1.00642,0.890031

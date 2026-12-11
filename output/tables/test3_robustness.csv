@@ -1,0 +1,7 @@
+term,coef,se_cluster,t,p_t,n,clusters,p_wcr_boot,boot_draws,label,outcome,form,zones,weeks,outcome_mean,x_raw_mean_min,x_raw_sd_min
+X_x_f,0.000114077,8.79657e-05,1.29683,0.195861,39936,256,0.228923,9999,"secondary break, March 2022",unmatched_share,march2022,256,156,0.130389,1.00642,0.890031
+X_x_f_x_after_mar2022,7.60643e-06,2.13338e-05,0.356544,0.721728,39936,256,0.745875,9999,"secondary break, March 2022",unmatched_share,march2022,256,156,0.130389,1.00642,0.890031
+X_x_f,0.00012328,0.000107534,1.14643,0.252691,39936,256,0.343434,9999,NYSERDA fuel series,unmatched_share,main,256,156,0.130389,1.00642,0.890031
+X_x_f,6.07468e-06,1.05317e-05,0.576797,0.564585,39936,256,0.784378,9999,lam = 1/5,unmatched_share,main,256,156,0.236923,0.00726881,0.0818044
+X_x_f,0.000122184,9.08401e-05,1.34505,0.179804,39936,256,0.248625,9999,lam = 1/20,unmatched_share,main,256,156,0.0871297,1.587,1.16837
+X_x_f,0.000118378,0.000114529,1.0336,0.302306,39780,255,0.443444,9999,20-trip rule within zones (Amendment 2 alternative),unmatched_share,main,255,156,0.129084,1.07765,1.17453

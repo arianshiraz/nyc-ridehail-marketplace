@@ -1,0 +1,4 @@
+term,coef,se_cluster,t,p_t,n,clusters,p_wcr_boot,boot_draws,label,outcome,form,zones,weeks,outcome_mean,x_raw_mean_min,x_raw_sd_min
+X_x_f,0.000122447,0.000101528,1.20604,0.22892,39936,256,0.29863,9999,main (Amendment 3),unmatched_share,main,256,156,0.130389,1.00642,0.890031
+X_x_f,9.18811e-05,0.000133857,0.686411,0.493077,39936,256,0.591659,9999,frozen specification,unmatched_share,frozen,256,156,0.130389,1.00642,0.890031
+X_x_f_x_after_dec2022,-1.07416e-05,1.40384e-05,-0.765159,0.444884,39936,256,0.468447,9999,frozen specification,unmatched_share,frozen,256,156,0.130389,1.00642,0.890031
