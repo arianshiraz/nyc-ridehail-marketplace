@@ -30,15 +30,14 @@ The files are too large for this drive and are kept unchanged outside the reposi
 
 Every month has the fields the design uses. From February 2023 the storage types change (zone IDs from 64-bit to 32-bit integers, text fields to large strings); the column names stay the same. `cbd_congestion_fee` appears from January 2025.
 
-## Chicago comparison for test 4 (downloaded from 11 December 2026)
+## Chicago comparison for test 4 (attempted 11 December 2026, not retrieved)
 
 | Folder / file | Source | URL |
 |---|---|---|
 | `eia_fuel_chicago/EMM_EPMR_PTE_YORD_DPGw.xls` | US Energy Information Administration, "Weekly Chicago Regular All Formulations Retail Gasoline Prices" (dollars per gallon), series EMM_EPMR_PTE_YORD_DPG; weeks of 5 June 2000 to 7 December 2026 | https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=EMM_EPMR_PTE_YORD_DPG&f=W |
 | `chicago_tnp/<id>_metadata.json` | City of Chicago, "Transportation Network Providers - Trips" for 2022 (2tdj-ffvb), 2023 (ukxa-jdd7) and 2024 (aesv-xzh6): dataset descriptions and column definitions | https://data.cityofchicago.org/d/2tdj-ffvb, https://data.cityofchicago.org/d/ukxa-jdd7, https://data.cityofchicago.org/d/aesv-xzh6 |
-| `chicago_tnp/tnp_second_wednesdays_2022_2024.csv` | Totals from the same datasets for the second Wednesday of each month, January 2022 to December 2024: trips with positive miles and fare, and the sums of fare, trip miles, additional charges and trip seconds. Each row keeps the exact query URL. Written by `code/00b_download_chicago.py`. | as above |
 
-The Chicago records have no driver pay and no company field; fares are rounded to the nearest $2.50 and trip start times to 15 minutes (column definitions in the metadata files). The portal could not total a full month or year within its time limit (a one-day query took about four minutes), so the comparison uses one fixed day per month. This sampling is a data choice for a descriptive comparison and is not in the pre-specified design.
+The Chicago records have no driver pay and no company field; fares are rounded to the nearest $2.50 and trip start times to 15 minutes (column definitions in the metadata files). The trip totals could not be retrieved: the portal timed out on aggregations of a year, a month and a day (one test day, 9 March 2022, returned after four minutes), and `code/00b_download_chicago.py`, which asked for the second Wednesday of each month, failed twice on its first day and was stopped on 11 December 2026. Only the metadata files and the EIA Chicago petrol series were kept; neither is used in the results.
 
 ## Literature
 

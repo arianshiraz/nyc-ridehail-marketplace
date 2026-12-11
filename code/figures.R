@@ -103,3 +103,37 @@ pm <- (pa | pb) + plot_annotation(
 ggsave("output/figures/fig3_maps.pdf", pm, width = 11, height = 6.2, bg = "white")
 ggsave("output/figures/fig3_maps.png", pm, width = 11, height = 6.2, dpi = 200, bg = "white")
 cat("figure 3 written\n")
+
+# Test 4 (descriptive): driver pay and base fare per mile against the petrol price, New York
+t4 <- read.csv("output/tables/test4_monthly.csv")
+t4$date <- as.Date(paste0(t4$month, "-01"))
+long <- rbind(data.frame(date = t4$date, value = t4$nyc_fare_per_mile_all, series = "Base fare per mile"),
+              data.frame(date = t4$date, value = t4$nyc_pay_per_mile_all, series = "Driver pay per mile"))
+rules <- data.frame(date = as.Date(c("2022-03-01", "2023-02-01", "2024-03-01")),
+                    lab = c("Pay floor +5.3%", "+6.39%", "+3.49%"))
+halted <- as.Date("2022-12-19")
+top <- ggplot(long, aes(date, value, colour = series)) +
+  geom_vline(data = rules, aes(xintercept = date), colour = "grey55", linewidth = 0.4) +
+  geom_vline(xintercept = halted, colour = "grey55", linetype = "dashed", linewidth = 0.4) +
+  annotate("text", x = rules$date + 12, y = 5.95, label = rules$lab, hjust = 0, size = 2.6, colour = "grey30") +
+  annotate("text", x = halted + 12, y = 3.4, label = "+23.9% planned,\nhalted by court", hjust = 0, size = 2.6, colour = "grey30") +
+  geom_line(linewidth = 0.8) + geom_point(size = 0.9) +
+  scale_colour_manual(values = c(okabe[5], okabe[6]), name = NULL) +
+  scale_y_continuous(labels = scales::dollar) +
+  labs(x = NULL, y = "Dollars per mile", title = "Uber and Lyft in New York: pay and fares per mile kept rising after petrol prices fell") +
+  theme_classic(base_size = 10) +
+  theme(legend.position = "top", legend.justification = "left", plot.title = element_text(face = "bold", size = 10.5),
+        plot.title.position = "plot")
+bottom <- ggplot(t4, aes(date, fuel_nyc)) +
+  geom_line(colour = okabe[1], linewidth = 0.8) + geom_point(colour = okabe[1], size = 0.9) +
+  scale_y_continuous(labels = scales::dollar) +
+  labs(x = NULL, y = "Petrol, $ per gallon") +
+  theme_classic(base_size = 10)
+p4 <- (top / bottom) + plot_layout(heights = c(2, 1)) + plot_annotation(
+  caption = paste("Monthly totals of all Uber and Lyft trips (section 4 filter): driver pay and base fare divided by trip miles. Petrol: EIA weekly New York City",
+                  "\nregular retail price, monthly mean. Vertical lines: changes in the TLC minimum pay rates; the increase planned for 19 December 2022 did not take effect.",
+                  "\nThe planned Chicago comparison could not be retrieved."),
+  theme = theme(plot.caption = element_text(hjust = 0, size = 7.5, colour = "grey30")))
+ggsave("output/figures/fig4_test4_pay_fuel.pdf", p4, width = 8, height = 5.6, bg = "white")
+ggsave("output/figures/fig4_test4_pay_fuel.png", p4, width = 8, height = 5.6, dpi = 200, bg = "white")
+cat("figure 4 written\n")

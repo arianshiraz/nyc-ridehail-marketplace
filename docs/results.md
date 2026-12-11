@@ -113,3 +113,15 @@ Zone-clustered standard errors in brackets (clusters are pickup zones); percenta
 **The value of a request.** In 27% of cells an extra request has no value (it could be served by an idle vehicle) and in 32% its value is 1 (it would go unserved); the median is 0.70. The duals pile up at these two values because the matching problem has many tied solutions, and with zero-cost matching within a zone the value of a request equals the value of a vehicle in the same zone (test 2 section).
 
 **Limits.** The platforms set prices before trips happen, on their own forecasts of supply and demand; the model's dual values are computed after the fact from completed trips and fixed travel times, so they measure scarcity only roughly. Neither measure separates price changes from changes in the mix of trips within a zone and hour.
+
+## Test 4: pass-through of fuel costs, descriptive (run 11 December 2026)
+
+![Pay and fares per mile against petrol prices](../output/figures/fig4_test4_pay_fuel.png)
+
+**Main pattern.** Pay and fares per mile rose with petrol prices in the first half of 2022, then kept rising after petrol fell. From January to June 2022 the New York City petrol price rose 46% (from $3.36 to $4.90 a gallon), while driver pay per mile rose 16% (from $3.49 to $4.03) and the base fare per mile 16% (from $4.39 to $5.07), over months that include the 5.3% rise in the minimum pay rates on 1 March 2022. From June 2022 to December 2024 petrol fell 40% (to $2.93), while driver pay per mile rose a further 9% (to $4.40) and the base fare per mile 12% (to $5.70). Month to month, changes in pay and fares per mile are not correlated with changes in the petrol price (correlations between -0.03 and +0.06 for all trips and for each company).
+
+**Pay-rule dates.** Driver pay per mile rose 6.4% from February to March 2022 (minimum rates +5.3% on 1 March), 6.0% from January to February 2023 (+6.39% on 1 February) and 2.1% from February to March 2024 (+3.49% on 1 March). The increase planned for 19 December 2022 did not take effect; pay per mile fell 9.5% from December 2022 to January 2023; the only other December in the series was followed by a fall of 5.3%.
+
+**Chicago.** The design's comparison with Chicago, where the platforms added a fuel surcharge in 2022, could not be retrieved. The City of Chicago portal timed out on every aggregation of its trip records, for a year, a month and a single day (a test query for one day in March 2022 took four minutes; the first sampled day failed twice), and the attempt was stopped on 11 December 2026. The Chicago records would in any case have given fares only, rounded to $2.50 per trip, with no driver pay and no company.
+
+**Limits.** These are monthly totals, without a comparison group or a model of costs. Pay per mile depends on the mix of trips (time per mile, airport and out-of-town trips) as well as on the pay rates, and the platforms pay above the minimum on many trips, so these series cannot show how much of a change in fuel costs reaches drivers or riders. The month-to-month correlations use 35 changes and are descriptive.

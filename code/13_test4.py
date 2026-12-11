@@ -3,13 +3,12 @@
 Monthly series, January 2022 to December 2024 (by request month):
   New York (TLC records, section 4 filter), all high-volume trips and by company:
     driver pay per mile = sum driver_pay / sum trip_miles, base fare per mile = sum base fare / sum miles
-  Chicago (Transportation Network Providers trips, totals for the second Wednesday of each month,
-  code/00b_download_chicago.py): fare per mile = sum fare / sum trip_miles (fares rounded to $2.50
-  per trip; no driver pay or company in the Chicago data), additional charges per trip
-  Fuel: monthly mean of the EIA weekly retail price of regular gasoline, New York City and Chicago.
+  Fuel: monthly mean of the EIA weekly retail price of regular gasoline, New York City.
+The design's Chicago comparison could not be retrieved: the City of Chicago portal timed out on
+every aggregation, including one day of trips (code/00b_download_chicago.py, stopped 11 December 2026).
 Pay-rule breaks marked: 1 March 2022 (+5.3%), 1 February 2023 (+6.39%), 1 March 2024 (+3.49%);
 the 19 December 2022 increase did not take effect (correction note in the design).
-Output: output/tables/test4_monthly.csv
+Output: output/tables/test4_monthly.csv, test4_key_months.csv, test4_comovement.csv
 """
 import os
 from pathlib import Path
@@ -57,28 +56,21 @@ def nyc_monthly():
     return w
 
 
-def chicago_monthly():
-    c = pd.read_csv(RAW / "chicago_tnp" / "tnp_second_wednesdays_2022_2024.csv")
-    c = c.set_index("month").sort_index()
-    out = pd.DataFrame(index=c.index)
-    out["chi_day"] = c["day"]
-    out["chi_trips"] = c["n_trips"]
-    out["chi_fare_per_mile"] = c["sum_fare"] / c["sum_miles"]
-    out["chi_additional_per_trip"] = c["sum_additional_charges"] / c["n_trips"]
-    out["chi_miles_per_trip"] = c["sum_miles"] / c["n_trips"]
-    return out
-
-
 def main():
-    m = nyc_monthly()
-    m = m.join(eia_monthly(RAW / "eia_fuel" / "EMM_EPMR_PTE_Y35NY_DPGw.xls", "fuel_nyc"))
-    m = m.join(eia_monthly(RAW / "eia_fuel_chicago" / "EMM_EPMR_PTE_YORD_DPGw.xls", "fuel_chicago"))
-    chi = RAW / "chicago_tnp" / "tnp_second_wednesdays_2022_2024.csv"
-    if chi.exists() and chi.stat().st_size > 0:
-        m = m.join(chicago_monthly())
-    m = m.reset_index()
+    m = nyc_monthly().join(eia_monthly(RAW / "eia_fuel" / "EMM_EPMR_PTE_Y35NY_DPGw.xls", "fuel_nyc")).reset_index()
     m.to_csv(ROOT / "output" / "tables" / "test4_monthly.csv", index=False, float_format="%.5g")
-    print(m.round(3).to_string(index=False))
+    # descriptive summary: levels at dates around the fuel peak and the pay-rule changes
+    key = ["2022-01", "2022-02", "2022-03", "2022-06", "2023-01", "2023-02", "2024-02", "2024-03", "2024-12"]
+    cols = ["fuel_nyc", "nyc_pay_per_mile_all", "nyc_fare_per_mile_all", "nyc_pay_per_mile_uber",
+            "nyc_pay_per_mile_lyft", "nyc_fare_per_mile_uber", "nyc_fare_per_mile_lyft"]
+    k = m.set_index("month").loc[key, cols]
+    k.to_csv(ROOT / "output" / "tables" / "test4_key_months.csv", float_format="%.4f")
+    # month-on-month log changes: co-movement of pay and fares with fuel (descriptive only)
+    lc = np.log(m.set_index("month")[cols]).diff().dropna()
+    corr = lc.corr()["fuel_nyc"].drop("fuel_nyc").rename("corr_with_fuel_monthly_log_change")
+    corr.to_csv(ROOT / "output" / "tables" / "test4_comovement.csv", float_format="%.4f")
+    print(k.round(3).to_string())
+    print(corr.round(3).to_string())
 
 
 if __name__ == "__main__":
