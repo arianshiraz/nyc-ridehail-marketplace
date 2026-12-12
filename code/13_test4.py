@@ -5,7 +5,8 @@ Monthly series, January 2022 to December 2024 (by request month):
     driver pay per mile = sum driver_pay / sum trip_miles, base fare per mile = sum base fare / sum miles
   Fuel: monthly mean of the EIA weekly retail price of regular gasoline, New York City.
 The design's Chicago comparison could not be retrieved: the City of Chicago portal timed out on
-every aggregation, including one day of trips (code/00b_download_chicago.py, stopped 11 December 2026).
+totals for a year or a month; one test day returned after about four minutes, but the sample of one
+day per month failed on its first day (code/00b_download_chicago.py, stopped 11 December 2026).
 Pay-rule breaks marked: 1 March 2022 (+5.3%), 1 February 2023 (+6.39%), 1 March 2024 (+3.49%);
 the 19 December 2022 increase did not take effect (correction note in the design).
 Output: output/tables/test4_monthly.csv, test4_key_months.csv, test4_comovement.csv
