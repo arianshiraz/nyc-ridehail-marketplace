@@ -1,6 +1,6 @@
 # Zone classification
 
-`zone_classification.csv` assigns each of the 263 TLC taxi zones to a group for test 2. It is built by `code/01_classify_zones.py` from the raw files listed in [`../raw/README.md`](../raw/README.md), following the rule in the research design (section 5), which was frozen on 20 November 2026. It was built on 20 November 2026, before any trip outcome data were downloaded.
+`zone_classification.csv` assigns each of the 263 TLC taxi zones to a group for tests 1 and 2. It is built by `code/01_classify_zones.py` from the raw files listed in [`../raw/README.md`](../raw/README.md), following the rule in the research design (section 5), which was frozen on 20 November 2026. It was built on 20 November 2026, before any trip outcome data were downloaded.
 
 ## Rule
 

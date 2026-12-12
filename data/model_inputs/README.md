@@ -1,6 +1,6 @@
 # Matching model inputs
 
-Built on 23 November 2026 by `code/04_build_cells.py` from the 52 monthly trip-record files, following section 4 of the research design (frozen on 20 November 2026). No outcome of the pre-specified tests has been computed.
+Built on 23 November 2026 by `code/04_build_cells.py` from the 52 monthly trip-record files, following section 4 of the research design (frozen on 20 November 2026), before any outcome of the pre-specified tests was computed.
 
 ## Trip filter
 
