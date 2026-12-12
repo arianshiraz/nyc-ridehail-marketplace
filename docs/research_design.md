@@ -165,3 +165,10 @@ None of these corrections changes a test; the results note cites the current fig
 - Electric vehicles: the TLC report "Electrification in Motion" (September 2024) states that the share of trips in an electric vehicle went from 2% to more than 11% between January 2023 and June 2024. At the City Council's transportation committee on 19 March 2025, TLC Commissioner David Do said that 12,635 of the 105,873 licensed for-hire vehicles (12%) were electric as of 31 January 2025 (machine transcript, a secondary source). Section 2's "about 20% of high-volume trips dispatched to them" is wrong: in the same testimony the 20% refers to trips dispatched to electric and wheelchair-accessible vehicles together.
 
 The note of 11 December 2026 says the Chicago portal timed out on "a single day". That is inaccurate: requests for a year and for a month timed out, a test query for one day (9 March 2022) returned after about four minutes, and the planned sample of one day per month failed twice on its first day before the attempt was stopped.
+
+**Note (12 December 2026): the two items left open above.**
+
+- Lyft's 2022 fuel surcharge: Scripps News reports, citing a Lyft blog post, that Lyft added 55 cents to each ride from the week after 16 March 2022 for at least 60 days and that "the surcharge is not applicable in New York City due to a recent 5.3% increase in the minimum earnings standard for drivers there" (Nevada was also excluded, for regulatory reasons). NPR's article of 14 March 2022 (updated 16 March) describes Lyft's surcharge but states the New York City exclusion only for Uber. Lyft's own post could not be retrieved (the Lyft site refused automated access). The exclusion is therefore supported by a secondary source quoting Lyft, not by Lyft's own text.
+- The correction to Weinandy and Ryan (2021): published 11 March 2021, it states that "Equation 15 in the Appendix section is listed as a markup code" and that the original article has been corrected. It is a typesetting fix and does not change the results cited in section 8 or above.
+
+Neither item changes a test or a result.
