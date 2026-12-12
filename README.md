@@ -43,6 +43,16 @@ Full results, robustness checks, the secondary outcomes and their limits: [`docs
 
 Requirements: [`requirements.txt`](requirements.txt) for Python; R with ggplot2, tidyplots, ggdist, sf, patchwork and ggrepel for the figures. Raw data sources: [`data/raw/README.md`](data/raw/README.md). The trip records and the matching results are too large for the repository and are rebuilt by the scripts.
 
+## Data terms
+
+The repository contains tables derived from public data and, in the data workbook, some source values as published. The sources and their terms:
+
+- NYC Taxi and Limousine Commission trip records and taxi zone files: public data sets under New York City's Open Data Law (Administrative Code, Title 23, Chapter 5), which makes them available without registration, licence requirement or restrictions on their use. TLC states that it makes no representations as to the accuracy of the trip data.
+- Metropolitan Transportation Authority, Central Business District taxi zones, and NYSERDA weekly gasoline prices (compiled by NYSERDA from AAA daily prices): published on data.ny.gov under the OPEN-NY Terms of Use, which allow reuse without attribution or pre-approval.
+- US Energy Information Administration, weekly New York City regular gasoline prices: public domain. Source: U.S. Energy Information Administration, series EMM_EPMR_PTE_Y35NY_DPG (downloaded 20 November 2026).
+
+Sources, URLs and download dates for every file: [`data/raw/README.md`](data/raw/README.md).
+
 ## Author and license
 
 Arian Nasrollahi Shiraz. Code is released under the [MIT License](LICENSE). Downloaded data are not committed.

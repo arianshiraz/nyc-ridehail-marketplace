@@ -15,7 +15,7 @@ __pycache__/
 Thumbs.db
 .vscode/
 
-# Assistant and personal notes stay local (never commit conversation or application material)
+# Local notes are not committed
 CLAUDE.md
 CLAUDE.local.md
 .claude/
