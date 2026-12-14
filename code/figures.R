@@ -137,3 +137,33 @@ p4 <- (top / bottom) + plot_layout(heights = c(2, 1)) + plot_annotation(
 ggsave("output/figures/fig4_test4_pay_fuel.pdf", p4, width = 8, height = 5.6, bg = "white")
 ggsave("output/figures/fig4_test4_pay_fuel.png", p4, width = 8, height = 5.6, dpi = 200, bg = "white")
 cat("figure 4 written\n")
+
+# Test 1: who paid the congestion fee, change per liable trip with 95% intervals
+t1 <- read.csv("output/tables/test1_main.csv")
+lab1 <- c(rider_total = "Rider's total", base_fare = "Base fare", driver_pay = "Driver pay",
+          margin = "Platform spread\n(base fare minus driver pay)")
+t1$outcome <- factor(lab1[t1$outcome], levels = rev(lab1))
+t1$company <- factor(t1$company, levels = c("Uber", "Lyft"))
+t1$lo <- t1$coef - 1.96 * t1$se_cluster
+t1$hi <- t1$coef + 1.96 * t1$se_cluster
+p5 <- ggplot(t1, aes(coef, outcome)) +
+  geom_vline(xintercept = 0, colour = "grey50", linewidth = 0.4) +
+  geom_vline(xintercept = 1.5, colour = okabe[6], linetype = "dashed", linewidth = 0.5) +
+  geom_col(aes(fill = outcome == "Rider's total"), width = 0.62) +
+  geom_errorbar(aes(xmin = lo, xmax = hi), width = 0.18, orientation = "y", colour = "grey20", linewidth = 0.4) +
+  geom_text(aes(label = sprintf("%+.2f", coef), x = pmax(hi, 0) + 0.12), hjust = 0, size = 3) +
+  scale_fill_manual(values = c(`TRUE` = okabe[5], `FALSE` = okabe[3]), guide = "none") +
+  facet_wrap(~company, ncol = 2) +
+  scale_x_continuous(labels = scales::dollar, limits = c(-0.3, 4.9), breaks = 0:4) +
+  labs(x = "Change per liable trip after 5 January 2025", y = NULL,
+       title = "Riders paid more than the $1.50 fee; Uber kept most of the rise in its base fare",
+       caption = paste("Liable trips (pickup or drop-off in the congestion zone) against other trips, zone-pair and week fixed effects, January 2024 to",
+                       "\nDecember 2025; 95% intervals from errors clustered by pickup zone. Dashed line: the $1.50 fee, the rise in the rider's total",
+                       "\nunder full pass-through.")) +
+  theme_classic(base_size = 10) +
+  theme(plot.title = element_text(size = 10.5, face = "bold"), plot.title.position = "plot",
+        plot.caption = element_text(hjust = 0, colour = "grey30"), plot.caption.position = "plot",
+        strip.background = element_blank(), strip.text = element_text(face = "bold", hjust = 0))
+ggsave("output/figures/fig5_test1_incidence.pdf", p5, width = 7, height = 3.8)
+ggsave("output/figures/fig5_test1_incidence.png", p5, width = 7, height = 3.8, dpi = 200)
+cat("figure 5 written\n")

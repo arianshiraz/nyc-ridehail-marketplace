@@ -50,7 +50,7 @@ The island zones have no requests in these weeks, so the frozen rule changes onl
 | Observed median wait (minutes) | -0.18 | 0.014 | below 0.001 | 3.74 |
 | Value of an extra request | +0.0051 | 0.0020 | 0.015 | 0.654 |
 
-The observed wait, measured from the trip records rather than the model, fell by about 11 seconds (5% of its level) in the congestion zone relative to the rest of the city. In the model, the value of an extra request and the value of an extra vehicle in the same zone are equal in every bin with a request (they differ in 2 of 740,887 bins checked in March 2024), because a match within a zone costs nothing; the two are not separate measures under this design, and only one is reported.
+The observed wait, measured from the trip records rather than the model, fell by about 11 seconds (5% of its level) in the congestion zone relative to the rest of the city. In the model, the value of an extra request and the value of an extra vehicle in the same zone are equal whenever a vehicle freed in the zone serves a request there, because a match within a zone costs nothing; in March 2024 they differ in 2 of the 740,887 zone-bins with a request. Under this design the two carry the same information, and only one is reported.
 
 **Zones reported separately.** The 12 buffer zones (Manhattan between 60th and 96th Streets) show -0.51 points against the comparison zones (standard error 0.23; bootstrap p = 0.04). The 3 airport zones show +0.20 points (standard error 0.35); with three treated clusters this estimate is not informative.
 
@@ -101,9 +101,11 @@ The March 2022 break term is +0.000008 (bootstrap p = 0.75). With a travel weigh
 | Rider's total before tips | +$4.01 (0.12) | +$1.85 (0.05) |
 | Base fare | +$2.33 (0.11), +7.4% | +$0.48 (0.05), +1.7% |
 | Driver pay | +$0.63 (0.04), +2.8% | -$0.03 (0.03), -0.1% |
-| Platform margin (base fare minus driver pay) | +$1.70 (0.08), +18.8% | +$0.51 (0.05), +7.7% |
+| Platform spread (base fare minus driver pay) | +$1.70 (0.08), +18.8% | +$0.51 (0.05), +7.7% |
 
 Zone-clustered standard errors in brackets (clusters are pickup zones); percentages are of the pre-fee mean for liable trips. All bootstrap p-values are below 0.001 except Lyft's driver pay (p = 0.30). Uber's sample has 338 million trips in 65,417 zone pairs over 104 weeks, Lyft's 121 million in 63,857 pairs.
+
+![Change per liable trip after the fee started](../output/figures/fig5_test1_incidence.png)
 
 **Against full pass-through.** Full pass-through of the fee would leave the base fare and driver pay unchanged and raise the rider's total by $1.50. The data reject it for both platforms: the base fare rose, and the rider's total rose by $4.01 at Uber and $1.85 at Lyft. In the trip records the liable trips after the start carried a fee of $1.49 (Uber) and $1.47 (Lyft) on average; trips not classed as liable carried $0.04, the trips that only passed through the zone, which the records cannot identify. At Uber the rest of the rise in the rider's total is mostly the higher base fare and the sales tax and black car fund charges that scale with it; at Lyft the fee and the higher base fare together ($1.95) slightly exceed the estimated rise in the total, so the other charges fell a little. Of Uber's $2.33 rise in the base fare, $0.63 went to drivers and $1.70 to the platform; at Lyft drivers gained nothing.
 
@@ -111,7 +113,7 @@ Zone-clustered standard errors in brackets (clusters are pickup zones); percenta
 
 **Checks.** Clustering by drop-off zone instead gives standard errors of similar size and the same conclusions (Lyft driver pay p = 0.24). Without the four weeks of Lyft's January 2025 rider credit, Lyft's base fare rises $0.62, driver pay $0.05 (p = 0.08) and the rider's total $2.00. The frozen zone rule gives the same estimates, because the island zones have no trips.
 
-**Limits.** Zone-pair effects hold the route fixed but not the trip within it: if the fee removed shorter or quicker trips within a pair, part of the base-fare rise is a change in which trips remain, not in prices. The car toll began on the same day and sped up traffic in the zone, which would lower time-based fares, so it does not explain a rise. The design does not include an event study for test 1, so these estimates do not show when the changes appeared.
+**Limits.** The platform spread (base fare minus driver pay; `margin` in the tables) is not the platforms' profit margin: the trip records show neither incentives and promotions nor insurance, payment and other costs, so a wider spread means the platform keeps a larger share of the fare, which may or may not raise its profit. Zone-pair effects hold the route fixed but not the trip within it: if the fee removed shorter or quicker trips within a pair, part of the base-fare rise is a change in which trips remain, not in prices. The car toll began on the same day and sped up traffic in the zone, which would lower time-based fares, so it does not explain a rise. The design does not include an event study for test 1, so these estimates do not show when the changes appeared.
 
 ## Question 3: prices and the value of supply (run 11 December 2026)
 
